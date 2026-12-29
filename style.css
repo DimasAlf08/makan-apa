@@ -1,6 +1,18 @@
 /* ===== Dasar ===== */
 /* Spanduk warung: kain putih, huruf cat merah dan biru, latar kuning. Kertas nota untuk hasil hitungan. */
 :root {
+  /* Gerak: satu gaya untuk semua halaman (ceria, sedikit memantul). */
+  --masuk: cubic-bezier(
+    0.16,
+    1,
+    0.3,
+    1
+  ); /* datang: cepat lalu mendarat pelan */
+  --keluar: cubic-bezier(0.5, 0, 0.9, 0.5); /* pergi: pelan lalu cepat */
+  --pegas: cubic-bezier(0.3, 1.55, 0.5, 1); /* memantul */
+  --cepat: 0.12s; /* sentuhan */
+  --sedang: 0.28s; /* benda kecil datang dan pergi */
+  --lama: 0.6s; /* benda besar */
   color-scheme: light;
   --bg: #fff;
   --biru: #1746b0;
@@ -106,8 +118,9 @@ html {
   border: 3px solid var(--ink);
   box-shadow: 5px 5px 0 var(--ink);
   transition:
-    transform 0.12s,
-    box-shadow 0.12s;
+    transform var(--cepat) ease-out,
+    box-shadow var(--cepat) ease-out,
+    background var(--cepat);
 }
 .tombol:hover {
   background: #c01710;
@@ -115,6 +128,36 @@ html {
 .tombol:active {
   transform: translate(5px, 5px);
   box-shadow: 0 0 0 var(--ink);
+}
+@media (hover: hover) {
+  .tombol:not(:active):hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 var(--ink);
+  }
+}
+/* Tombol lain mengecil sedikit saat dipencet. */
+.chip button,
+.kendali button,
+.orang,
+#arah button,
+#kosong,
+#pip button {
+  transition:
+    transform var(--cepat) ease-out,
+    background var(--cepat),
+    border-color var(--cepat);
+}
+.chip button:active,
+.kendali button:active,
+.orang:active,
+#arah button:active,
+#kosong:active,
+#pip button:active {
+  transform: scale(0.94);
+}
+header nav a,
+#nota button {
+  transition: background var(--cepat);
 }
 .tombol.dua {
   background: #fff;
@@ -129,15 +172,9 @@ html {
     linear-gradient(#df21198c 50%, #0000 0) 0 0/52px 52px,
     #fff;
 }
-/* Ganti halaman: halaman baru digelar dari atas seperti spanduk. */
-header {
-  view-transition-name: kepala;
-}
-::view-transition-old(root) {
-  animation: none;
-}
-::view-transition-new(root) {
-  animation: gulung 0.42s cubic-bezier(0.2, 0.7, 0.2, 1);
+/* Ganti halaman: isi halaman digelar dari atas seperti spanduk. */
+main {
+  animation: gulung 0.36s var(--masuk);
 }
 @keyframes gulung {
   from {
@@ -148,8 +185,20 @@ header {
   }
 }
 @keyframes loncat {
-  40% {
-    transform: translateY(-26px) rotate(-10deg);
+  0%,
+  100% {
+    transform: none;
+  }
+  18% {
+    transform: translateY(5px) scale(1.07, 0.9);
+    animation-timing-function: ease-out;
+  }
+  50% {
+    transform: translateY(-26px) rotate(-9deg) scale(0.97, 1.04);
+    animation-timing-function: ease-in;
+  }
+  78% {
+    transform: translateY(2px) scale(1.05, 0.94);
   }
 }
 .asap path {
@@ -163,14 +212,18 @@ header {
 }
 @keyframes uap {
   0% {
-    transform: translateY(16px);
+    transform: translate(0, 16px);
     opacity: 0;
   }
   40% {
+    transform: translate(2px, 4px);
     opacity: 0.75;
   }
+  70% {
+    transform: translate(-2px, -6px);
+  }
   100% {
-    transform: translateY(-14px);
+    transform: translate(1px, -14px);
     opacity: 0;
   }
 }
@@ -203,10 +256,10 @@ header {
   width: 42px;
   height: 42px;
   display: block;
-  transition: transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+  transition: transform var(--sedang) var(--pegas);
 }
 .logo:hover svg {
-  transform: rotate(180deg);
+  transform: rotate(-16deg) scale(1.1);
 }
 header nav {
   display: flex;
@@ -241,8 +294,8 @@ header nav a[aria-current] {
   background: var(--ink);
   margin: 5px 0;
   transition:
-    transform 0.2s,
-    opacity 0.2s;
+    transform 0.2s var(--masuk),
+    opacity 0.12s;
 }
 @media (max-width: 760px) {
   header {
@@ -271,12 +324,15 @@ header nav a[aria-current] {
     clip-path: inset(0 0 100%);
     visibility: hidden;
     transition:
-      clip-path 0.28s cubic-bezier(0.2, 0.8, 0.3, 1),
-      visibility 0.28s;
+      clip-path 0.18s var(--keluar),
+      visibility 0.18s;
   }
   header nav.buka {
     clip-path: inset(0);
     visibility: visible;
+    transition:
+      clip-path 0.3s var(--masuk),
+      visibility 0.3s;
   }
   header nav a {
     padding: 15px 16px;
@@ -289,9 +345,11 @@ header nav a[aria-current] {
 #depan {
   background: var(--yel);
   padding-block: 0;
-  overflow: hidden;
+  overflow: clip;
 }
 #spanduk {
+  user-select: none;
+  -webkit-user-select: none;
   margin: 0 auto;
   max-width: 1120px;
 }
@@ -300,7 +358,7 @@ header nav a[aria-current] {
   width: 100%;
   overflow: visible;
   transform-origin: top;
-  animation: gelar 0.9s cubic-bezier(0.3, 1.5, 0.5, 1);
+  animation: gelar var(--lama) var(--pegas);
 }
 @keyframes gelar {
   from {
@@ -405,15 +463,23 @@ header nav a[aria-current] {
   padding: 3px 10px;
   white-space: nowrap;
   opacity: 0;
-  transition: opacity 0.15s;
+  transition:
+    opacity var(--cepat),
+    scale var(--cepat) var(--pegas);
   pointer-events: none;
+  scale: 0.8;
 }
 #meja1 button:hover span,
 #meja1 button:focus-visible span {
   opacity: 1;
+  scale: 1;
 }
 #depan {
   position: relative;
+}
+#meja1 {
+  user-select: none;
+  -webkit-user-select: none;
 }
 @media (max-width: 700px) {
   #meja1 button:nth-child(n + 6) {
@@ -576,22 +642,87 @@ header nav a[aria-current] {
   width: 100%;
 }
 #besar.masuk {
-  animation: masuk 0.32s cubic-bezier(0.2, 0.8, 0.3, 1);
+  animation: masuk 0.36s var(--masuk);
 }
 @keyframes masuk {
   from {
-    transform: translateX(-70px) rotate(-50deg);
+    transform: translateX(-90px) rotate(-120deg);
+    opacity: 0;
   }
 }
-#besar.kena {
-  animation: loncat 0.45s cubic-bezier(0.3, 1.5, 0.5, 1);
+/* Piring bereaksi sesuai jawaban, lalu menggelinding pergi. */
+#besar.suka {
+  animation:
+    loncat 0.32s,
+    pergi 0.16s 0.32s var(--keluar) forwards;
+}
+#besar.biasa {
+  animation:
+    angguk 0.32s ease-in-out,
+    pergi 0.16s 0.32s var(--keluar) forwards;
+}
+#besar.nggak {
+  animation:
+    geleng 0.32s ease-in-out,
+    pergi 0.16s 0.32s var(--keluar) forwards;
+}
+#besar.belum {
+  animation: pergi 0.2s 0.26s var(--keluar) forwards;
+}
+@keyframes angguk {
+  40% {
+    transform: translateY(9px) scale(1.03, 0.96);
+  }
+}
+@keyframes geleng {
+  20% {
+    transform: translateX(-12px) rotate(-7deg);
+  }
+  45% {
+    transform: translateX(10px) rotate(6deg);
+  }
+  70% {
+    transform: translateX(-6px) rotate(-3deg);
+  }
+}
+@keyframes pergi {
+  to {
+    transform: translateX(90px) rotate(120deg);
+    opacity: 0;
+  }
+}
+#soal.ganti {
+  animation: soalGanti var(--sedang) var(--masuk);
+}
+@keyframes soalGanti {
+  from {
+    transform: translateX(-22px);
+    opacity: 0;
+  }
+}
+#pip button.sudah svg {
+  animation: pop var(--sedang) var(--pegas);
+}
+@keyframes pop {
+  from {
+    transform: scale(0.72);
+  }
+}
+#rekap button {
+  animation: baris 0.24s var(--masuk) backwards;
+  animation-delay: calc(var(--k) * 30ms);
+}
+@keyframes baris {
+  from {
+    transform: translateX(-24px);
+    opacity: 0;
+  }
 }
 /* Nota warung: kertas kuning bergaris biru, dicentang pulpen. */
 #nota {
   background: var(--card);
   border-top: 10px solid var(--biru);
   padding: 4px 0 0;
-  transform: rotate(-0.7deg);
   box-shadow: 3px 4px 0 var(--line);
 }
 #tanya.habis #nota {
@@ -613,9 +744,8 @@ header nav a[aria-current] {
   font-size: 18px;
 }
 #nota #belum {
-  border-top: 3px double var(--biru);
+  border-top: 2px solid var(--biru);
   border-bottom: 0;
-  font-weight: 400;
 }
 @media (hover: hover) {
   #nota button:hover {
@@ -690,11 +820,11 @@ header nav a[aria-current] {
 }
 /* Mulai lagi: nota lama disobek dan jatuh, nota baru turun. */
 #nota.sobek {
-  animation: sobek 0.38s cubic-bezier(0.5, 0, 0.9, 0.6) forwards;
+  animation: sobek 0.38s var(--keluar) forwards;
 }
 @keyframes sobek {
-  25% {
-    transform: rotate(3deg);
+  20% {
+    transform: translateY(-6px) rotate(-2deg);
   }
   to {
     transform: translate(30px, 260px) rotate(16deg);
@@ -702,7 +832,7 @@ header nav a[aria-current] {
   }
 }
 #nota.baru {
-  animation: turun 0.3s cubic-bezier(0.2, 0.8, 0.3, 1);
+  animation: turun 0.34s var(--masuk);
 }
 @keyframes turun {
   from {
@@ -712,6 +842,7 @@ header nav a[aria-current] {
     clip-path: inset(0);
   }
 }
+#intip,
 #selesai {
   grid-column: 1/-1;
   justify-self: start;
@@ -808,7 +939,7 @@ header nav a[aria-current] {
 }
 .saji > svg:first-child {
   position: relative;
-  animation: goyang 0.5s 0.75s cubic-bezier(0.2, 1.6, 0.5, 1) backwards;
+  animation: goyang 0.4s 0.3s var(--pegas) backwards;
 }
 @keyframes goyang {
   from {
@@ -822,30 +953,70 @@ header nav a[aria-current] {
   top: -12%;
   width: 110%;
   opacity: 0;
-  animation: buka 1.25s cubic-bezier(0.5, 0, 0.3, 1);
+  animation: buka 0.8s backwards;
+  transform-origin: 90% 90%;
 }
-.saji:nth-child(2) .tudung {
-  animation-duration: 1.5s;
+.saji:nth-child(2) .tudung,
+.saji:nth-child(2) > svg:first-child {
+  animation-delay: 0.12s;
 }
-.saji:nth-child(3) .tudung {
-  animation-duration: 1.75s;
+.saji:nth-child(3) .tudung,
+.saji:nth-child(3) > svg:first-child {
+  animation-delay: 0.24s;
+}
+.saji:nth-child(n + 2) > svg:first-child {
+  animation-delay: 0.45s;
+}
+.saji .asap {
+  animation: pudarMasuk 0.5s 0.9s backwards;
+}
+@keyframes pudarMasuk {
+  from {
+    opacity: 0;
+  }
+}
+/* Selama tertutup, tudung tengah sesekali bergerak: ada isinya. */
+#saran.pesan .saji:first-child .tudung {
+  animation: gelisah 4.5s ease-in-out infinite;
+}
+@keyframes gelisah {
+  0%,
+  76%,
+  100% {
+    transform: none;
+  }
+  81% {
+    transform: translateY(-5%) rotate(2.5deg);
+  }
+  86% {
+    transform: rotate(-1.5deg);
+  }
+  91% {
+    transform: translateY(-2%) rotate(1deg);
+  }
 }
 @keyframes buka {
   0% {
     opacity: 1;
-    transform: translateY(-16%);
-  }
-  18%,
-  45% {
-    opacity: 1;
     transform: none;
+    animation-timing-function: ease-out;
+  }
+  22% {
+    opacity: 1;
+    transform: translateY(3%) scale(1.05, 0.94);
+    animation-timing-function: var(--keluar);
+  }
+  55% {
+    opacity: 1;
+    transform: translate(6%, -48%) rotate(12deg);
+    animation-timing-function: linear;
   }
   85% {
     opacity: 1;
   }
   100% {
     opacity: 0;
-    transform: translate(34%, -105%) rotate(38deg);
+    transform: translate(42%, -110%) rotate(42deg);
   }
 }
 .saji .asap {
@@ -883,7 +1054,7 @@ header nav a[aria-current] {
       #0000 90deg
     )
     50% / calc(2 * var(--g)) 100%;
-  animation: cetak 0.9s 1s steps(9) backwards;
+  animation: cetak 0.65s 0.6s steps(9) backwards;
 }
 @keyframes cetak {
   from {
@@ -998,12 +1169,13 @@ header nav a[aria-current] {
   font-size: 13px;
 }
 #tabelR.baru td {
-  animation: tempel 0.32s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
-  animation-delay: calc(var(--d) * 28ms);
+  animation: tempel var(--sedang) var(--pegas) backwards;
+  animation-delay: calc(var(--d) * 24ms);
 }
 @keyframes tempel {
   from {
-    transform: scale(0);
+    transform: scale(0.3);
+    opacity: 0;
   }
 }
 #sudut {
@@ -1185,13 +1357,17 @@ header nav a[aria-current] {
   padding-left: 12px;
   white-space: nowrap;
   color: #fff;
-  animation: isi 0.8s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+  animation: isi 0.5s 0.2s var(--masuk) backwards;
 }
 .gabung div:nth-child(2) i {
-  animation-delay: 0.2s;
+  animation-delay: 0.32s;
 }
 .gabung div:nth-child(3) i {
-  animation-delay: 0.4s;
+  animation-delay: 0.44s;
+}
+/* Batang nilai menunggu sampai bagiannya terlihat. */
+.sembunyi .gabung i {
+  animation-play-state: paused;
 }
 @keyframes isi {
   from {
@@ -1274,21 +1450,22 @@ header nav a[aria-current] {
 }
 .putar .ubah td {
   background: var(--yel);
-  animation: sapu 0.45s backwards;
+  animation: sapu 0.36s var(--masuk) backwards;
 }
 .putar .ubah td:nth-child(2) {
-  animation-delay: 0.07s;
+  animation-delay: 0.05s;
 }
 .putar .ubah td:nth-child(3) {
-  animation-delay: 0.14s;
+  animation-delay: 0.1s;
 }
 .putar .ubah td:nth-child(4) {
-  animation-delay: 0.21s;
+  animation-delay: 0.15s;
 }
 @keyframes sapu {
   from {
     background: #fff;
     color: #0000;
+    transform: translateX(-10px);
   }
 }
 .putar p {
@@ -1330,7 +1507,7 @@ header nav a[aria-current] {
   display: block;
   height: 100%;
   background: var(--biru);
-  transition: width 0.3s;
+  transition: width 0.36s var(--masuk);
 }
 #eigen td,
 #eigen th,
@@ -1425,8 +1602,8 @@ header nav a[aria-current] {
     padding: 0 14px 0 8px;
     font-weight: 700;
     transition:
-      transform 0.3s,
-      visibility 0.3s;
+      transform 0.34s var(--pegas),
+      visibility 0.34s;
   }
   #mini[hidden] {
     transform: translateY(90px);

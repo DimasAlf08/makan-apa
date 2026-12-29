@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <title>Materi | Makan Apa?</title>
+    <meta
+      name="description"
+      content="Determinan, OBE, SPL, dan nilai eigen dari data makanan."
+    />
+    <meta name="viewport" content="width=device-width" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Rammetto+One&family=Hanken+Grotesk:wght@400;700;800&display=swap"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <a class="logo" href="index.html"><span id="ikon"></span>Makan Apa?</a>
+      <button
+        id="garis3"
+        aria-label="Menu"
+        aria-expanded="false"
+        aria-controls="nav"
+      >
+        <i></i><i></i><i></i>
+      </button>
+      <nav id="nav">
+        <a href="index.html">Beranda</a><a href="coba.html">Coba</a
+        ><a href="cara-kerja.html">Cara Kerja</a
+        ><a href="materi.html" aria-current="page">Materi</a
+        ><a href="tentang.html">Tentang</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="lain">
+        <h1>Materi lain yang ikut dihitung</h1>
+        <p id="sumber"></p>
+        <p>
+          Bagian ini nggak menentukan saran di halaman Coba. Gunanya
+          menganalisis datanya lebih jauh.
+        </p>
+        <div class="langkah">
+          <div>
+            <h3>Yang penting buat kamu: rasa, harga murah, atau porsi?</h3>
+            <span class="tag"
+              >Materi: Determinan, OBE, SPL (modul pendukung)</span
+            >
+            <p>
+              Pilih tiga makanan yang udah kamu nilai. Tiap makanan jadi satu
+              persamaan:
+            </p>
+            <p>
+              <b
+                >rasa × bobot 1 + murah × bobot 2 + porsi × bobot 3 = nilai
+                kamu</b
+              >
+            </p>
+            <div class="chip" id="chip"></div>
+          </div>
+          <div id="spl"></div>
+        </div>
+        <div class="langkah">
+          <div>
+            <h3>Selera siapa yang paling mewakili semua?</h3>
+            <span class="tag">Materi: Eigen (modul eksplorasi)</span>
+            <p>
+              Kemiripan semua orang dibuat jadi matriks S. Vektor eigennya
+              memberi satu angka ke tiap orang. Angka terbesar berarti paling
+              mirip dengan kebanyakan orang.
+            </p>
+            <p>
+              Syarat eigen: S · v harus sama dengan λ · v. Dua kolom terakhir
+              membuktikannya.
+            </p>
+          </div>
+          <div>
+            <p class="big" id="lambda"></p>
+            <table id="eigen"></table>
+          </div>
+        </div>
+        <div class="langkah">
+          <div>
+            <h3>Transpose, penjumlahan, perkalian skalar</h3>
+            <span class="tag">Materi: Dasar matriks</span>
+            <p>Contoh dari sebagian nilai MHS-02 dan MHS-08.</p>
+          </div>
+          <div id="dasar"></div>
+        </div>
+        <div class="langkah">
+          <div>
+            <h3>Hitungannya udah dicek</h3>
+            <p>
+              Hasil program dibandingkan dengan jawaban yang dihitung terpisah,
+              termasuk kasus det = 0.
+            </p>
+          </div>
+          <table id="uji"></table>
+        </div>
+      </section>
+      <section class="ajakan">
+        <h2>Mau lihat angkamu sendiri?</h2>
+        <a class="tombol" href="coba.html">Isi nilaimu</a>
+      </section>
+    </main>
+    <footer>
+      <div>
+        <b>Makan Apa?</b>
+        <p>Proyek Aljabar Matriks</p>
+      </div>
+      <nav aria-label="Tautan bawah">
+        <a href="index.html">Beranda</a><a href="coba.html">Coba</a
+        ><a href="cara-kerja.html">Cara Kerja</a><a href="materi.html">Materi</a
+        ><a href="tentang.html">Tentang</a>
+      </nav>
+    </footer>
+
+    <script src="matriks.js"></script>
+    <script src="umum.js"></script>
+    <script src="materi.js"></script>
+  </body>
+</html>

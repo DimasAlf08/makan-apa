@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <title>Tentang | Makan Apa?</title>
+    <meta
+      name="description"
+      content="Identitas dan batasan proyek Makan Apa?"
+    />
+    <meta name="viewport" content="width=device-width" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Rammetto+One&family=Hanken+Grotesk:wght@400;700;800&display=swap"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <a class="logo" href="index.html"><span id="ikon"></span>Makan Apa?</a>
+      <button
+        id="garis3"
+        aria-label="Menu"
+        aria-expanded="false"
+        aria-controls="nav"
+      >
+        <i></i><i></i><i></i>
+      </button>
+      <nav id="nav">
+        <a href="index.html">Beranda</a><a href="coba.html">Coba</a
+        ><a href="cara-kerja.html">Cara Kerja</a><a href="materi.html">Materi</a
+        ><a href="tentang.html" aria-current="page">Tentang</a>
+      </nav>
+    </header>
+
+    <main>
+      <section>
+        <h1>Tentang proyek ini</h1>
+        <p>
+          Website ini dibuat untuk Proyek 1, Sistem Rekomendasi Film atau
+          Produk, mata kuliah Aljabar Matriks. Produknya diganti makanan kantin
+          supaya dekat dengan keseharian mahasiswa.
+        </p>
+        <div class="langkah">
+          <div>
+            <h3>Identitas</h3>
+            <p>Siapa yang membuat dan untuk mata kuliah apa.</p>
+          </div>
+          <table id="data">
+            <tr>
+              <th>Mata kuliah</th>
+              <td>Aljabar Matriks (2 SKS)</td>
+            </tr>
+            <tr>
+              <th>Program studi</th>
+              <td>Teknik Informatika, Politeknik Caltex Riau</td>
+            </tr>
+            <tr>
+              <th>Nama</th>
+              <td>Dimas Alfianto</td>
+            </tr>
+            <tr>
+              <th>NIM</th>
+              <td>2555301218</td>
+            </tr>
+            <tr>
+              <th>Dosen</th>
+              <td>Mona Elviyenti, S.Si., M.Si.</td>
+            </tr>
+            <tr>
+              <th>Sumber foto makanan</th>
+              <td>Pinterest</td>
+            </tr>
+          </table>
+        </div>
+        <div class="langkah">
+          <div>
+            <h3>Peran tiap materi</h3>
+            <p>
+              Lima materi Aljabar Matriks dipakai di website ini. Tiga jadi
+              mesin saran, sisanya untuk analisis tambahan.
+            </p>
+            <p><a href="cara-kerja.html">Lihat fitur utama</a> · <a href="materi.html">Lihat materi lain</a></p>
+          </div>
+          <table id="peta">
+            <tr>
+              <th>Materi</th>
+              <th>Dipakai untuk</th>
+              <th>Peran</th>
+            </tr>
+            <tr>
+              <td>Dasar matriks</td>
+              <td>Tabel nilai</td>
+              <td>Fitur utama</td>
+            </tr>
+            <tr>
+              <td>Ruang vektor</td>
+              <td>Kemiripan selera</td>
+              <td>Fitur utama</td>
+            </tr>
+            <tr>
+              <td>Transformasi linier</td>
+              <td>Perkiraan nilai</td>
+              <td>Fitur utama</td>
+            </tr>
+            <tr>
+              <td>Determinan, OBE, SPL</td>
+              <td>Bobot rasa, harga, porsi</td>
+              <td>Pendukung</td>
+            </tr>
+            <tr>
+              <td>Nilai dan vektor eigen</td>
+              <td>Orang yang paling mewakili</td>
+              <td>Eksplorasi</td>
+            </tr>
+          </table>
+        </div>
+        <div class="langkah">
+          <div>
+            <h3>Batasannya</h3>
+            <p>Hal yang perlu diingat sebelum percaya sarannya.</p>
+          </div>
+          <div>
+            <p>
+              Nilai orang lain dan kriteria menu masih data contoh, bukan hasil
+              survei.
+            </p>
+            <p>
+              Butuh minimal dua makanan yang dinilai. Sarannya perkiraan, bukan
+              jaminan kamu pasti suka.
+            </p>
+            <p>Nilaimu cuma disimpan di browser ini.</p>
+          </div>
+        </div>
+      </section>
+      <section class="ajakan">
+        <h2>Udah paham? Coba sendiri</h2>
+        <a class="tombol" href="coba.html">Mulai coba</a>
+      </section>
+    </main>
+    <footer>
+      <div>
+        <b>Makan Apa?</b>
+        <p>Proyek Aljabar Matriks</p>
+      </div>
+      <nav aria-label="Tautan bawah">
+        <a href="index.html">Beranda</a><a href="coba.html">Coba</a
+        ><a href="cara-kerja.html">Cara Kerja</a><a href="materi.html">Materi</a
+        ><a href="tentang.html">Tentang</a>
+      </nav>
+    </footer>
+
+    <script src="matriks.js"></script>
+    <script src="umum.js"></script>
+  </body>
+</html>

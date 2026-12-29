@@ -18,12 +18,18 @@ Buka `index.html` di browser. Tidak perlu memasang apa pun. Internet hanya dipak
 
 | File | Isi |
 |---|---|
-| `index.html` | Isi halaman, data, dan interaksi (HTML dan JavaScript) |
-| `style.css` | Tampilan dan animasi |
+| `index.html` | Halaman Beranda |
+| `coba.html` | Halaman Coba |
+| `cara-kerja.html` | Halaman Cara Kerja |
+| `materi.html` | Halaman Materi |
+| `tentang.html` | Halaman Tentang |
+| `style.css` | Tampilan dan animasi semua halaman |
+| `umum.js` | Data dan fungsi yang dipakai semua halaman, termasuk penyimpanan jawaban |
+| `beranda.js`, `coba.js`, `cara-kerja.js`, `materi.js` | Interaksi tiap halaman |
 | `matriks.js` | Algoritma matriks yang ditulis dari nol, tanpa pustaka |
 | `foto` | Foto makanan |
+| `gambar` | Gambar 8 menu di spanduk |
 | `LOG_AI.md` | Catatan penggunaan AI |
-| `LOG_AI_ASLI.md` | Catatan yang sama dengan kata-kata prompt asli |
 
 Nilai orang lain dan kriteria menu adalah **data contoh buatan**, bukan hasil survei.
 
@@ -44,7 +50,8 @@ Rotasi 3D, determinan, OBE, SPL, dan eigen tidak ikut menentukan saran.
 ## Sumber
 
 - Foto makanan: Pinterest. Hak cipta foto tetap milik pembuatnya.
-- Jenis huruf: Rammetto One dan Hanken Grotesk dari Google Fonts.
+- Gambar di folder `gambar`: digambar dengan bantuan AI (Claude) dalam format SVG.
+- Jenis huruf: Rammetto One, Caprasimo, dan Hanken Grotesk dari Google Fonts.
 - Kode dibuat dengan bantuan AI (Claude). Catatan lengkapnya ada di `LOG_AI.md`.
 
 ## Batasan

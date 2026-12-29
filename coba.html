@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <title>Coba | Makan Apa?</title>
+    <meta
+      name="description"
+      content="Nilai makanan yang pernah kamu coba, lalu dapatkan saran menu."
+    />
+    <meta name="viewport" content="width=device-width" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Rammetto+One&family=Hanken+Grotesk:wght@400;700;800&display=swap"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <a class="logo" href="index.html"><span id="ikon"></span>Makan Apa?</a>
+      <button
+        id="garis3"
+        aria-label="Menu"
+        aria-expanded="false"
+        aria-controls="nav"
+      >
+        <i></i><i></i><i></i>
+      </button>
+      <nav id="nav">
+        <a href="index.html">Beranda</a
+        ><a href="coba.html" aria-current="page">Coba</a
+        ><a href="cara-kerja.html">Cara Kerja</a><a href="materi.html">Materi</a
+        ><a href="tentang.html">Tentang</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="dapur">
+        <div id="menu">
+          <div id="pip" role="group" aria-label="Pilih makanan"></div>
+          <div id="tanya">
+            <h1 id="soal" aria-live="polite"></h1>
+            <p id="petunjuk"></p>
+            <div id="besar"></div>
+            <div id="nota">
+              <div id="jawab" role="group" aria-labelledby="soal"></div>
+              <button id="belum"></button>
+              <div id="rekap"></div>
+            </div>
+            <button id="selesai" class="tombol">Lihat saranku</button>
+            <p id="info"></p>
+            <button id="intip" class="tombol" hidden>Buka sarannya</button>
+            <button id="kosong">Mulai lagi</button>
+          </div>
+        </div>
+        <div id="warung">
+          <svg
+            class="tenda"
+            viewBox="0 0 1200 150"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          ></svg>
+          <div aria-live="polite"><h2 id="judul"></h2></div>
+          <div id="saran"></div>
+          <div id="meja" class="taplak"><div id="label"></div></div>
+        </div>
+      </section>
+      <button id="mini" hidden></button>
+      <section class="ajakan">
+        <h2>Penasaran kok bisa?</h2>
+        <a class="tombol" href="cara-kerja.html">Lihat cara kerjanya</a>
+      </section>
+    </main>
+    <footer>
+      <div>
+        <b>Makan Apa?</b>
+        <p>Proyek Aljabar Matriks</p>
+      </div>
+      <nav aria-label="Tautan bawah">
+        <a href="index.html">Beranda</a><a href="coba.html">Coba</a
+        ><a href="cara-kerja.html">Cara Kerja</a><a href="materi.html">Materi</a
+        ><a href="tentang.html">Tentang</a>
+      </nav>
+    </footer>
+
+    <script src="matriks.js"></script>
+    <script src="umum.js"></script>
+    <script src="coba.js"></script>
+  </body>
+</html>

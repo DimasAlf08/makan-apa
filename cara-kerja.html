@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <title>Cara Kerja | Makan Apa?</title>
+    <meta
+      name="description"
+      content="Cara matriks dan vektor menghasilkan saran makanan."
+    />
+    <meta name="viewport" content="width=device-width" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Rammetto+One&family=Hanken+Grotesk:wght@400;700;800&display=swap"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <a class="logo" href="index.html"><span id="ikon"></span>Makan Apa?</a>
+      <button
+        id="garis3"
+        aria-label="Menu"
+        aria-expanded="false"
+        aria-controls="nav"
+      >
+        <i></i><i></i><i></i>
+      </button>
+      <nav id="nav">
+        <a href="index.html">Beranda</a><a href="coba.html">Coba</a
+        ><a href="cara-kerja.html" aria-current="page">Cara Kerja</a
+        ><a href="materi.html">Materi</a><a href="tentang.html">Tentang</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="kenapa">
+        <h1>Kok bisa nyaranin itu?</h1>
+        <p id="sumber"></p>
+        <div class="langkah">
+          <div>
+            <h3>Semua nilai dikumpulkan jadi tabel</h3>
+            <span class="tag">Materi: Dasar matriks (fitur utama)</span>
+            <p>
+              Tabel ini namanya matriks. Satu baris satu orang, satu kolom satu
+              makanan. Warnanya makin kuning kalau makin suka.
+            </p>
+            <p>Tanda ? artinya belum pernah coba. Itu beda dengan nilai 0.</p>
+            <p><small>Nilai orang lain di sini cuma data contoh.</small></p>
+          </div>
+          <div class="scroll"><table id="tabelR"></table></div>
+        </div>
+        <div class="langkah">
+          <div>
+            <h3>Cari yang arah seleranya paling dekat</h3>
+            <span class="tag">Materi: Ruang vektor (fitur utama)</span>
+            <p>
+              Nilai tiap orang dianggap panah. Panah merah itu kamu. Makin kecil
+              sudutnya, makin mirip seleranya, dan angkanya makin dekat ke 1.
+            </p>
+            <p>
+              Tiga orang paling mirip (biru) yang dipakai. Klik satu orang buat
+              lihat hitungannya.
+            </p>
+            <p>
+              <small
+                >Sudut di gambar cuma berlaku antara kamu dan tiap orang, bukan
+                antarorang lain.</small
+              >
+            </p>
+          </div>
+          <div>
+            <svg
+              id="sudut"
+              viewBox="0 0 620 400"
+              role="img"
+              aria-label="Sudut antara selera kamu dan selera tiap orang"
+            ></svg>
+            <div id="orang"></div>
+            <div class="hitung" id="hitungMirip"></div>
+          </div>
+        </div>
+        <div id="ruang">
+          <div>
+            <div id="panggung">
+              <svg
+                id="kubus"
+                viewBox="0 0 640 560"
+                tabindex="0"
+                role="img"
+                aria-label="Ruang selera tiga dimensi. Tekan tombol panah di keyboard untuk memutar."
+              ></svg>
+              <div id="ujung3"></div>
+            </div>
+            <div id="arah">
+              <button data-a="0" data-b="0">Dari depan</button
+              ><button data-a="1.5708" data-b="0">Dari atas</button
+              ><button data-a="0" data-b="-1.5708">Dari samping</button
+              ><button data-a=".42" data-b="-.6">Miring</button>
+            </div>
+          </div>
+          <div>
+            <h2>Putar ruang seleranya</h2>
+            <span class="tag"
+              >Materi: Transformasi linier dan ruang vektor (modul
+              eksplorasi)</span
+            >
+            <p>
+              Tiga makanan jadi tiga arah. Nilai tiap orang jadi satu panah.
+              Geser gambarnya buat memutar, klik panah buat memilih orang.
+            </p>
+            <div class="chip" id="chip3"></div>
+            <p id="jarak3"></p>
+            <div id="matP"></div>
+            <p>
+              <small
+                >Saran tetap dihitung dari semua makanan yang sama-sama dinilai,
+                bukan cuma tiga ini.</small
+              >
+            </p>
+          </div>
+        </div>
+        <div class="langkah">
+          <div>
+            <h3>Nilai mereka dirata-rata</h3>
+            <span class="tag">Materi: Transformasi linier (fitur utama)</span>
+            <p>
+              Orang yang lebih mirip, suaranya lebih berat. Hasilnya jadi
+              perkiraan nilai kamu buat makanan yang belum dicoba.
+            </p>
+            <p>
+              Di kode, ini perkalian matriks: <b>Rᵀ · s</b>, dengan s daftar
+              kemiripan tadi, lalu dibagi jumlah kemiripannya.
+            </p>
+          </div>
+          <div class="hitung" id="hitungSkor"></div>
+        </div>
+      </section>
+
+      <section class="ajakan">
+        <h2>Masih ada determinan, OBE, dan eigen</h2>
+        <a class="tombol" href="materi.html">Lihat materi</a>
+      </section>
+    </main>
+    <footer>
+      <div>
+        <b>Makan Apa?</b>
+        <p>Proyek Aljabar Matriks</p>
+      </div>
+      <nav aria-label="Tautan bawah">
+        <a href="index.html">Beranda</a><a href="coba.html">Coba</a
+        ><a href="cara-kerja.html">Cara Kerja</a><a href="materi.html">Materi</a
+        ><a href="tentang.html">Tentang</a>
+      </nav>
+    </footer>
+
+    <script src="matriks.js"></script>
+    <script src="umum.js"></script>
+    <script src="cara-kerja.js"></script>
+  </body>
+</html>
