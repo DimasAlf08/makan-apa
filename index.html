@@ -1,0 +1,1769 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <title>Makan Apa?</title>
+    <meta
+      name="claude:search"
+      content="Website rekomendasi makanan kantin berbahasa Indonesia dengan halaman Beranda, Coba, Cara Kerja, Materi, dan Tentang. Pengunjung ditanya satu per satu tentang delapan menu, menjawab dengan mencentang nota warung, lalu mendapat tiga saran menu. Halaman lain menjelaskan hitungan matriksnya: kemiripan kosinus, skor, determinan, pemutar langkah OBE, SPL, dan eigen. Memakai foto makanan asli dan bergaya spanduk warung: kain berkibar dengan huruf cat merah biru, latar kuning, taplak kotak-kotak, dan nota pesanan. Piring di Beranda bisa dilempar, dan halaman Cara Kerja punya ruang selera 3D yang bisa diputar."
+    />
+    <meta name="viewport" content="width=device-width" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Rammetto+One&family=Hanken+Grotesk:wght@400;700;800&display=swap"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <a class="logo" href="#beranda"><span id="ikon"></span>Makan Apa?</a>
+      <button
+        id="garis3"
+        aria-label="Menu"
+        aria-expanded="false"
+        aria-controls="nav"
+      >
+        <i></i><i></i><i></i>
+      </button>
+      <nav id="nav">
+        <a href="#beranda">Beranda</a><a href="#coba">Coba</a
+        ><a href="#cara">Cara Kerja</a><a href="#materi">Materi</a
+        ><a href="#tentang">Tentang</a>
+      </nav>
+    </header>
+
+    <main>
+      <div data-hal id="beranda">
+        <section id="depan">
+          <h1 id="spanduk" aria-label="Makan Apa?"></h1>
+          <div class="sapa">
+            <p>
+              Kasih nilai makanan kantin yang pernah kamu coba. Website ini
+              mencari orang yang seleranya mirip, lalu menyarankan menu yang
+              mungkin kamu suka.
+            </p>
+            <div class="ajak">
+              <a class="tombol" href="#coba">Mulai coba</a
+              ><a class="tombol dua" href="#cara">Lihat cara kerjanya</a>
+            </div>
+          </div>
+          <div id="meja1" class="taplak"></div>
+        </section>
+        <section>
+          <h2>Cara pakainya</h2>
+          <ol class="urut">
+            <li>
+              <b>1</b>
+              <h3>Kasih nilai</h3>
+              <p>
+                Jawab suka atau nggak untuk minimal dua makanan yang pernah kamu
+                coba.
+              </p>
+            </li>
+            <li>
+              <b>2</b>
+              <h3>Dicari yang mirip</h3>
+              <p>
+                Nilaimu dibandingkan dengan nilai orang lain memakai matriks dan
+                vektor.
+              </p>
+            </li>
+            <li>
+              <b>3</b>
+              <h3>Dapat saran</h3>
+              <p>
+                Muncul sampai tiga menu, lengkap dengan perkiraan nilai kamu.
+              </p>
+            </li>
+          </ol>
+        </section>
+        <section id="rak">
+          <h2>Daftar menu</h2>
+          <div id="rakIsi"></div>
+          <p>
+            <small
+              >Angkanya rata-rata nilai dari data contoh, bukan hasil
+              survei.</small
+            >
+          </p>
+        </section>
+        <section class="ajakan">
+          <h2>Udah lapar?</h2>
+          <a class="tombol" href="#coba">Mulai coba</a>
+        </section>
+      </div>
+      <div data-hal id="coba" hidden>
+        <section id="dapur">
+          <div id="menu">
+            <div id="pip" role="group" aria-label="Pilih makanan"></div>
+            <div id="tanya">
+              <h1 id="soal" aria-live="polite"></h1>
+              <p id="petunjuk"></p>
+              <div id="besar"></div>
+              <div id="nota">
+                <div id="jawab" role="group" aria-labelledby="soal"></div>
+                <button id="belum"></button>
+                <div id="rekap"></div>
+              </div>
+              <button id="selesai" class="tombol">Lihat saranku</button>
+              <p id="info"></p>
+              <button id="kosong">Mulai lagi</button>
+            </div>
+          </div>
+          <div id="warung">
+            <svg
+              class="tenda"
+              viewBox="0 0 1200 150"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            ></svg>
+            <div aria-live="polite"><h2 id="judul"></h2></div>
+            <div id="saran"></div>
+            <div id="meja" class="taplak"><div id="label"></div></div>
+          </div>
+        </section>
+        <button id="mini" hidden></button>
+        <section class="ajakan">
+          <h2>Penasaran kok bisa?</h2>
+          <a class="tombol" href="#cara">Lihat cara kerjanya</a>
+        </section>
+      </div>
+      <div data-hal id="cara" hidden>
+        <section id="kenapa">
+          <h1>Kok bisa nyaranin itu?</h1>
+          <p class="sumber"></p>
+          <div class="langkah">
+            <div>
+              <h3>Semua nilai dikumpulkan jadi tabel</h3>
+              <span class="tag">Materi: Dasar matriks (fitur utama)</span>
+              <p>
+                Tabel ini namanya matriks. Satu baris satu orang, satu kolom
+                satu makanan. Warnanya makin kuning kalau makin suka.
+              </p>
+              <p>Tanda ? artinya belum pernah coba. Itu beda dengan nilai 0.</p>
+              <p><small>Nilai orang lain di sini cuma data contoh.</small></p>
+            </div>
+            <div class="scroll"><table id="tabelR"></table></div>
+          </div>
+          <div class="langkah">
+            <div>
+              <h3>Cari yang arah seleranya paling dekat</h3>
+              <span class="tag">Materi: Ruang vektor (fitur utama)</span>
+              <p>
+                Nilai tiap orang dianggap panah. Panah merah itu kamu. Makin
+                kecil sudutnya, makin mirip seleranya, dan angkanya makin dekat
+                ke 1.
+              </p>
+              <p>
+                Tiga orang paling mirip (biru) yang dipakai. Klik satu orang
+                buat lihat hitungannya.
+              </p>
+              <p>
+                <small
+                  >Sudut di gambar cuma berlaku antara kamu dan tiap orang,
+                  bukan antarorang lain.</small
+                >
+              </p>
+            </div>
+            <div>
+              <svg
+                id="sudut"
+                viewBox="0 0 620 400"
+                role="img"
+                aria-label="Sudut antara selera kamu dan selera tiap orang"
+              ></svg>
+              <div id="orang"></div>
+              <div class="hitung" id="hitungMirip"></div>
+            </div>
+          </div>
+          <div id="ruang">
+            <div>
+              <div id="panggung">
+                <svg
+                  id="kubus"
+                  viewBox="0 0 640 560"
+                  tabindex="0"
+                  role="img"
+                  aria-label="Ruang selera tiga dimensi. Tekan tombol panah di keyboard untuk memutar."
+                ></svg>
+                <div id="ujung3"></div>
+              </div>
+              <div id="arah">
+                <button data-a="0" data-b="0">Dari depan</button
+                ><button data-a="1.5708" data-b="0">Dari atas</button
+                ><button data-a="0" data-b="-1.5708">Dari samping</button
+                ><button data-a=".42" data-b="-.6">Miring</button>
+              </div>
+            </div>
+            <div>
+              <h2>Putar ruang seleranya</h2>
+              <span class="tag"
+                >Materi: Transformasi linier dan ruang vektor (modul
+                eksplorasi)</span
+              >
+              <p>
+                Tiga makanan jadi tiga arah. Nilai tiap orang jadi satu panah.
+                Geser gambarnya buat memutar, klik panah buat memilih orang.
+              </p>
+              <div class="chip" id="chip3"></div>
+              <p id="jarak3"></p>
+              <div id="matP"></div>
+              <p>
+                <small
+                  >Saran tetap dihitung dari semua makanan yang sama-sama
+                  dinilai, bukan cuma tiga ini.</small
+                >
+              </p>
+            </div>
+          </div>
+          <div class="langkah">
+            <div>
+              <h3>Nilai mereka dirata-rata</h3>
+              <span class="tag">Materi: Transformasi linier (fitur utama)</span>
+              <p>
+                Orang yang lebih mirip, suaranya lebih berat. Hasilnya jadi
+                perkiraan nilai kamu buat makanan yang belum dicoba.
+              </p>
+              <p>
+                Di kode, ini perkalian matriks: <b>Rᵀ · s</b>, dengan s daftar
+                kemiripan tadi, lalu dibagi jumlah kemiripannya.
+              </p>
+            </div>
+            <div class="hitung" id="hitungSkor"></div>
+          </div>
+        </section>
+
+        <section class="ajakan">
+          <h2>Masih ada determinan, OBE, dan eigen</h2>
+          <a class="tombol" href="#materi">Lihat materi</a>
+        </section>
+      </div>
+      <div data-hal id="materi" hidden>
+        <section id="lain">
+          <h1>Materi lain yang ikut dihitung</h1>
+          <p class="sumber"></p>
+          <p>
+            Bagian ini nggak menentukan saran di atas. Gunanya menganalisis
+            datanya lebih jauh.
+          </p>
+          <div class="langkah">
+            <div>
+              <h3>Yang penting buat kamu: rasa, harga murah, atau porsi?</h3>
+              <span class="tag"
+                >Materi: Determinan, OBE, SPL (modul pendukung)</span
+              >
+              <p>
+                Pilih tiga makanan yang udah kamu nilai. Tiap makanan jadi satu
+                persamaan:
+              </p>
+              <p>
+                <b
+                  >rasa × bobot 1 + murah × bobot 2 + porsi × bobot 3 = nilai
+                  kamu</b
+                >
+              </p>
+              <div class="chip" id="chip"></div>
+            </div>
+            <div id="spl"></div>
+          </div>
+          <div class="langkah">
+            <div>
+              <h3>Selera siapa yang paling mewakili semua?</h3>
+              <span class="tag">Materi: Eigen (modul eksplorasi)</span>
+              <p>
+                Kemiripan semua orang dibuat jadi matriks S. Vektor eigennya
+                memberi satu angka ke tiap orang. Angka terbesar berarti paling
+                mirip dengan kebanyakan orang.
+              </p>
+              <p>
+                Syarat eigen: S · v harus sama dengan λ · v. Dua kolom terakhir
+                membuktikannya.
+              </p>
+            </div>
+            <div>
+              <p class="big" id="lambda"></p>
+              <table id="eigen"></table>
+            </div>
+          </div>
+          <div class="langkah">
+            <div>
+              <h3>Transpose, penjumlahan, perkalian skalar</h3>
+              <span class="tag">Materi: Dasar matriks</span>
+              <p>Contoh dari sebagian nilai MHS-02 dan MHS-08.</p>
+            </div>
+            <div id="dasar"></div>
+          </div>
+          <div class="langkah">
+            <div>
+              <h3>Hitungannya udah dicek</h3>
+              <p>
+                Hasil program dibandingkan dengan jawaban yang dihitung
+                terpisah, termasuk kasus det = 0.
+              </p>
+            </div>
+            <table id="uji"></table>
+          </div>
+        </section>
+      </div>
+      <div data-hal id="tentang" hidden>
+        <section>
+          <h1>Tentang proyek ini</h1>
+          <p>
+            Website ini dibuat untuk Proyek 1, Sistem Rekomendasi Film atau
+            Produk, mata kuliah Aljabar Matriks. Produknya diganti makanan
+            kantin supaya dekat dengan keseharian mahasiswa.
+          </p>
+          <div class="langkah">
+            <h3>Identitas</h3>
+            <table id="data">
+              <tr>
+                <th>Mata kuliah</th>
+                <td>Aljabar Matriks (2 SKS)</td>
+              </tr>
+              <tr>
+                <th>Program studi</th>
+                <td>Teknik Informatika, Politeknik Caltex Riau</td>
+              </tr>
+              <tr>
+                <th>Nama</th>
+                <td>Dimas Alfianto</td>
+              </tr>
+              <tr>
+                <th>NIM</th>
+                <td>2555301218</td>
+              </tr>
+              <tr>
+                <th>Dosen</th>
+                <td>Mona Elviyenti, S.Si., M.Si.</td>
+              </tr>
+              <tr>
+                <th>Sumber foto makanan</th>
+                <td>Pinterest</td>
+              </tr>
+            </table>
+          </div>
+          <div class="langkah">
+            <h3>Peran tiap materi</h3>
+            <table id="peta">
+              <tr>
+                <th>Materi</th>
+                <th>Dipakai untuk</th>
+                <th>Peran</th>
+              </tr>
+              <tr>
+                <td>Dasar matriks</td>
+                <td>Tabel nilai</td>
+                <td>Fitur utama</td>
+              </tr>
+              <tr>
+                <td>Ruang vektor</td>
+                <td>Kemiripan selera</td>
+                <td>Fitur utama</td>
+              </tr>
+              <tr>
+                <td>Transformasi linier</td>
+                <td>Perkiraan nilai</td>
+                <td>Fitur utama</td>
+              </tr>
+              <tr>
+                <td>Determinan, OBE, SPL</td>
+                <td>Bobot rasa, harga, porsi</td>
+                <td>Pendukung</td>
+              </tr>
+              <tr>
+                <td>Nilai dan vektor eigen</td>
+                <td>Orang yang paling mewakili</td>
+                <td>Eksplorasi</td>
+              </tr>
+            </table>
+          </div>
+          <div class="langkah">
+            <h3>Batasannya</h3>
+            <div>
+              <p>
+                Nilai orang lain dan kriteria menu masih data contoh, bukan
+                hasil survei.
+              </p>
+              <p>
+                Butuh minimal dua makanan yang dinilai. Sarannya perkiraan,
+                bukan jaminan kamu pasti suka.
+              </p>
+              <p>Nilaimu cuma disimpan di browser ini.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <div>
+        <b>Makan Apa?</b>
+        <p>Proyek Aljabar Matriks</p>
+      </div>
+      <nav aria-label="Tautan bawah">
+        <a href="#beranda">Beranda</a><a href="#coba">Coba</a
+        ><a href="#cara">Cara Kerja</a><a href="#materi">Materi</a
+        ><a href="#tentang">Tentang</a>
+      </nav>
+    </footer>
+
+    <script src="matriks.js"></script>
+    <script>
+      {
+        const $ = (id) => document.getElementById(id);
+        const MENU = [
+          "Ayam geprek",
+          "Mie goreng",
+          "Bakso",
+          "Nasi goreng",
+          "Salad buah",
+          "Soto ayam",
+          "Roti bakar",
+          "Nasi uduk",
+        ];
+        // Data contoh. null = belum pernah coba. Ganti dengan hasil survei.
+        const ORANG = [
+          "MHS-01",
+          "MHS-02",
+          "MHS-03",
+          "MHS-04",
+          "MHS-05",
+          "MHS-06",
+          "MHS-07",
+          "MHS-08",
+        ];
+        const R = [
+          [5, 4, null, 5, 1, null, 2, null],
+          [5, 5, 5, 4, 1, 4, 2, 3],
+          [1, 2, 2, null, 5, 3, 4, null],
+          [4, 5, 4, 5, null, 4, null, 4],
+          [2, 1, null, 2, 5, 2, 5, 1],
+          [null, 4, 5, 4, 2, 5, 3, 4],
+          [5, null, 4, 5, 1, 3, null, 5],
+          [2, 2, 3, 1, 4, null, 5, 2],
+        ];
+        // Rasa, murah, porsi untuk setiap menu, skala 1 sampai 5 (data contoh).
+        const KRITERIA = [
+          [5, 3, 4],
+          [4, 4, 3],
+          [4, 3, 3],
+          [4, 4, 5],
+          [3, 1, 2],
+          [4, 4, 3],
+          [3, 4, 1],
+          [3, 5, 4],
+        ];
+        const NAMA_K = ["rasa", "murah", "porsi"];
+        const CONTOH = [5, 4, null, null, 1, null, null, null];
+
+        // Foto makanan bulat (folder foto) di atas piring enamel bertitik biru dan merah.
+        const TITIK = Array.from({ length: 24 }, (_, k) => {
+          const a = (k * Math.PI) / 12;
+          return `<circle cx="${(50 + 44.6 * Math.cos(a)).toFixed(2)}" cy="${(50 + 44.6 * Math.sin(a)).toFixed(2)}" r="${k % 2 ? 1 : 1.9}" fill="${k % 4 ? "#1746b0" : "#df2119"}"/>`;
+        }).join("");
+        const piring = (i) =>
+          `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48.5" fill="#fff" stroke="#c9d1ea"/>${TITIK}<circle cx="50" cy="50" r="41" fill="#e8ecf8"/><image href="foto/${MENU[i].toLowerCase().replace(" ", "-")}.webp" x="9.5" y="9.5" width="81" height="81"/></svg>`;
+        // Isi diganti hanya kalau berubah, supaya foto tidak berkedip.
+        const isiKalau = (el, html) => {
+          if (el.dataset.isi !== html) {
+            el.innerHTML = html;
+            el.dataset.isi = html;
+          }
+        };
+
+        const ASAP = `<svg class="asap" viewBox="0 0 60 40" aria-hidden="true">${[14, 30, 46].map((x) => `<path d="M${x} 38q-7-9 0-17t0-17" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>`).join("")}</svg>`;
+        const TUDUNG = `<svg class="tudung" viewBox="0 0 110 100" aria-hidden="true"><path d="M4 84Q10 16 55 14T106 84q-51 18-102 0z" fill="#e5322d"/><path d="M4 84Q10 16 55 14 38 40 34 92 18 90 4 84zM55 14q22 26 25 77 14-2 26-7Q100 16 55 14z" fill="#ffd23c"/><path d="M12 54q43-14 86 0M7 70q48-15 96 0" fill="none" stroke="#fff4dc" stroke-width="4"/><path d="M4 84q51 18 102 0" fill="none" stroke="#8f1512" stroke-width="5" stroke-linecap="round"/><circle cx="55" cy="11" r="7" fill="#8f1512"/></svg>`;
+        // Spanduk: satu gambar kain dipotong menjadi irisan tegak yang naik turun bergantian.
+        let irisan = [];
+        const kecilBanget = matchMedia("(max-width:700px)");
+        function gambarSpanduk() {
+          const hp = kecilBanget.matches,
+            L = hp ? 760 : 1200,
+            T = hp ? 560 : 400,
+            n = hp ? 14 : 22,
+            w = L / n;
+          const cat = (teks, y, ukuran, lebar) =>
+            [
+              ["#1746b0", 34],
+              ["#ffd400", 17],
+              ["#df2119", 0],
+            ]
+              .map(
+                ([warna, tebal]) =>
+                  `<text x="${L / 2}" y="${y}" text-anchor="middle" textLength="${lebar}" lengthAdjust="spacingAndGlyphs" font-family="'Rammetto One','Arial Black',sans-serif" font-size="${ukuran}" fill="${warna}" stroke="${warna}" stroke-width="${tebal}" stroke-linejoin="round" paint-order="stroke">${teks}</text>`,
+              )
+              .join("");
+          const bawah = `<text x="${L / 2}" y="${T - 48}" text-anchor="middle" textLength="${hp ? 600 : 780}" lengthAdjust="spacingAndGlyphs" font-family="'Rammetto One','Arial Black',sans-serif" font-size="${hp ? 40 : 44}" fill="#0f8a45">kasih nilai, dapat saran</text>`;
+          $("spanduk").innerHTML =
+            `<svg viewBox="0 0 ${L} ${T + 46}" aria-hidden="true"><defs>
+    <g id="kain"><rect y="30" width="${L}" height="${T - 14}" fill="#fff"/><rect y="42" width="${L}" height="10" fill="#1746b0"/><rect y="${T - 8}" width="${L}" height="10" fill="#1746b0"/>
+    ${hp ? cat("MAKAN", 226, 170, 640) + cat("APA?", 426, 180, 520) : cat("MAKAN APA?", 256, 180, 1070)}${bawah}</g>
+    ${Array.from({ length: n }, (_, k) => `<clipPath id="iris${k}"><rect x="${k * w - 0.6}" y="0" width="${w + 1.2}" height="${T + 40}"/></clipPath>`).join("")}</defs>
+    <path d="M-900 -40L14 40M${L + 900} -40L${L - 14} 40" stroke="#15204d" stroke-width="5"/>
+    ${Array.from({ length: n }, (_, k) => `<g class="dorong"><g class="iris" style="animation-delay:${(-k * (hp ? 0.2 : 0.15)).toFixed(2)}s"><use href="#kain" clip-path="url(#iris${k})"/><rect x="${k * w - 0.6}" y="30" width="${w + 1.2}" height="${T - 14}"/></g></g>`).join("")}</svg>`;
+          irisan = [...$("spanduk").querySelectorAll(".dorong")].map((el) => ({
+            el,
+            y: 0,
+            v: 0,
+          }));
+        }
+        gambarSpanduk();
+        kecilBanget.addEventListener("change", gambarSpanduk);
+
+        // Tenda bergaris merah putih dengan tepi melengkung.
+        const GARIS = Array.from({ length: 16 }, (_, k) => {
+          const x = k * 75,
+            w = k % 2 ? "#fff" : "#df2119";
+          return `<path d="M${x} 0h75v112a37.5 34 0 0 1-75 0z" fill="${w}"/><path d="M${x} 96h75v16a37.5 34 0 0 1-75 0z" fill="#0000001f"/>`;
+        }).join("");
+        for (const k of document.querySelectorAll(".tenda"))
+          k.innerHTML = GARIS;
+        $("ikon").innerHTML = piring(3);
+        $("meja1").innerHTML = [3, 0, 2, 5, 1, 7, 4, 6]
+          .map(
+            (j) =>
+              `<button data-j="${j}" aria-label="Kasih nilai ${MENU[j]}">${piring(j)}<span>${MENU[j]}</span></button>`,
+          )
+          .join("");
+
+        // Kain ikut bergoyang: tiap irisan adalah pegas yang menarik irisan di sebelahnya.
+        function dorongKain(x, y, gaya) {
+          const k = $("spanduk").getBoundingClientRect();
+          if (x < k.left || x > k.right || y < k.top || y > k.bottom) return;
+          const n = Math.floor(((x - k.left) / k.width) * irisan.length);
+          const g = Math.max(-260, Math.min(260, gaya)); // tetangganya ikut terdorong, supaya kain tidak tampak sobek
+          irisan.forEach((s, i) => {
+            s.v = Math.max(
+              -300,
+              Math.min(300, s.v + g * Math.exp(-((i - n) ** 2) / 14)),
+            );
+          });
+          jalankan();
+        }
+        function goyangKain(dt) {
+          let ramai = false;
+          const y = irisan.map((s) => s.y);
+          irisan.forEach((s, k) => {
+            const kiri = y[k - 1] ?? y[k],
+              kanan = y[k + 1] ?? y[k];
+            s.v +=
+              (-55 * s.y + 700 * (kiri + kanan - 2 * s.y) - 3.2 * s.v) * dt;
+            s.y += s.v * dt;
+            if (Math.abs(s.y) > 0.15 || Math.abs(s.v) > 3) ramai = true;
+          });
+          for (const s of irisan)
+            s.el.setAttribute(
+              "transform",
+              `translate(0 ${ramai ? s.y.toFixed(2) : 0})`,
+            );
+          return ramai;
+        }
+        $("spanduk").addEventListener("pointermove", (e) => {
+          if (halus() === "smooth")
+            dorongKain(
+              e.clientX,
+              e.clientY,
+              (Math.abs(e.movementX) + Math.abs(e.movementY)) *
+                (e.movementY < 0 ? -9 : 9),
+            );
+        });
+
+        // Piring di meja: jatuh, menggelinding, saling tabrak, dan bisa dilempar.
+        const PIRING = [...$("meja1").children].map((el) => ({
+          el,
+          gbr: el.querySelector("svg"),
+          x: 0,
+          y: 0,
+          vx: 0,
+          vy: 0,
+          sudut: 0,
+          w: 0,
+        }));
+        let jari = 60,
+          lebarMeja = 0,
+          atap = -600,
+          dipegang = null,
+          geser = 0,
+          jalan = 0,
+          waktu = 0;
+        const aktif = () => (kecilBanget.matches ? PIRING.slice(0, 5) : PIRING);
+        function pasang(p) {
+          p.el.style.transform = `translate(${p.x - jari}px,${p.y - jari}px)`;
+          p.el.style.setProperty("--naik", -Math.min(0, p.y - LANTAI) + "px");
+          p.gbr.style.transform = `rotate(${p.sudut}rad)`;
+        }
+        const LANTAI = 4;
+        function tataMeja(jatuh) {
+          const isi = aktif(),
+            W = $("meja1").clientWidth;
+          if (!W) return;
+          lebarMeja = W;
+          atap = -$("meja1").offsetTop;
+          const sel = Math.min(148, (W - 24) / isi.length);
+          jari = Math.min(128, sel - 8) / 2;
+          isi.forEach((p, k) => {
+            p.el.style.width = p.el.style.height = jari * 2 + "px";
+            p.x = W / 2 + (k - (isi.length - 1) / 2) * sel;
+            p.y = jatuh ? LANTAI - 70 - ((k * 53) % 130) : LANTAI;
+            p.vx = p.vy = p.sudut = 0;
+            p.w = jatuh ? (k % 2 ? 3 : -3) : 0;
+            pasang(p);
+          });
+          if (jatuh) jalankan();
+        }
+        function gerakPiring(dt) {
+          const isi = aktif();
+          let ramai = !!dipegang;
+          for (const p of isi) {
+            if (p === dipegang) continue;
+            p.vy += 2600 * dt;
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+            p.sudut += p.w * dt;
+            if (p.y > LANTAI) {
+              p.y = LANTAI;
+              p.vy = p.vy > 120 ? -p.vy * 0.42 : 0;
+              p.vx *= 1 - 1.6 * dt;
+              p.w += (p.vx / jari - p.w) * Math.min(1, 14 * dt); // menggelinding
+              if (Math.abs(p.vx) < 90) {
+                p.w -= Math.sin(p.sudut) * 60 * dt;
+                p.vx += (p.w * jari - p.vx) * 0.02;
+              } // berat di bawah, jadi berhenti tegak
+            }
+            if (p.y < atap + jari) {
+              p.y = atap + jari;
+              p.vy = Math.abs(p.vy) * 0.4;
+            }
+            if (p.x < jari) {
+              p.x = jari;
+              p.vx = Math.abs(p.vx) * 0.6;
+            }
+            if (p.x > lebarMeja - jari) {
+              p.x = lebarMeja - jari;
+              p.vx = -Math.abs(p.vx) * 0.6;
+            }
+          }
+          for (let i = 0; i < isi.length; i++)
+            for (let k = i + 1; k < isi.length; k++) {
+              const a = isi[i],
+                b = isi[k],
+                dx = b.x - a.x,
+                dy = b.y - a.y,
+                d = Math.hypot(dx, dy) || 1,
+                masuk = jari * 2 - d;
+              if (masuk <= 0) continue;
+              const nx = dx / d,
+                ny = dy / d,
+                ma = a === dipegang ? 0 : b === dipegang ? 1 : 0.5;
+              a.x -= nx * masuk * ma;
+              a.y -= ny * masuk * ma;
+              b.x += nx * masuk * (1 - ma);
+              b.y += ny * masuk * (1 - ma);
+              const dekat = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
+              if (dekat < 0) {
+                const s = 1.5 * dekat;
+                a.vx += s * nx * ma;
+                a.vy += s * ny * ma;
+                b.vx -= s * nx * (1 - ma);
+                b.vy -= s * ny * (1 - ma);
+              }
+            }
+          for (const p of isi)
+            if (
+              Math.hypot(p.vx, p.vy) > 7 ||
+              p.y < LANTAI - 1 ||
+              Math.abs(p.w) > 0.08 ||
+              Math.abs(Math.sin(p.sudut / 2)) > 0.03
+            )
+              ramai = true;
+          return ramai;
+        }
+        function jalankan() {
+          if (jalan || halus() === "auto") return;
+          waktu = performance.now();
+          let diam = 0;
+          const maju = (kini) => {
+            if ($("beranda").hidden) {
+              jalan = 0;
+              return;
+            }
+            const dt = Math.min(0.032, Math.max(0, (kini - waktu) / 1000)) / 3;
+            waktu = kini;
+            let ramai = false;
+            for (let k = 0; k < 3; k++) ramai = gerakPiring(dt) || ramai;
+            aktif().forEach((p) => {
+              pasang(p);
+              if (Math.abs(p.vy) > 250 && p.y < LANTAI - 150) {
+                const k = $("meja1").getBoundingClientRect();
+                dorongKain(k.left + p.x, k.top + p.y, p.vy * 0.16);
+              }
+            });
+            ramai = goyangKain(Math.min(0.02, dt * 3)) || ramai;
+            diam = ramai ? 0 : diam + 1;
+            jalan = diam < 12 ? requestAnimationFrame(maju) : 0;
+          };
+          jalan = requestAnimationFrame(maju);
+        }
+        PIRING.forEach((p) => {
+          let px, py, pt, ax, ay;
+          p.el.addEventListener("pointerdown", (e) => {
+            if (e.button || halus() === "auto") return;
+            geser = 0;
+            px = ax = e.clientX;
+            py = ay = e.clientY;
+            pt = e.timeStamp;
+            dipegang = p;
+            p.vx = p.vy = p.w = 0;
+            p.el.classList.add("pegang");
+            p.el.setPointerCapture(e.pointerId);
+            jalankan();
+          });
+          p.el.addEventListener("pointermove", (e) => {
+            if (dipegang !== p) return;
+            const dx = e.clientX - px,
+              dy = e.clientY - py,
+              dt = Math.max(8, e.timeStamp - pt) / 1000;
+            geser = Math.max(geser, Math.hypot(e.clientX - ax, e.clientY - ay));
+            if (geser < 6) return;
+            p.x = Math.max(jari, Math.min(lebarMeja - jari, p.x + dx));
+            p.y = Math.max(atap + jari, Math.min(LANTAI, p.y + dy));
+            const batas = (v) => Math.max(-2400, Math.min(2400, v));
+            p.vx = p.vx * 0.4 + batas(dx / dt) * 0.6;
+            p.vy = p.vy * 0.4 + batas(dy / dt) * 0.6;
+            p.w = (p.vx / jari) * 0.6;
+            px = e.clientX;
+            py = e.clientY;
+            pt = e.timeStamp;
+          });
+          const lepas = (e) => {
+            if (dipegang !== p) return;
+            dipegang = null;
+            p.el.classList.remove("pegang");
+            if (e.timeStamp - pt > 90) p.vx = p.vy = 0;
+            jalankan();
+          };
+          p.el.addEventListener("pointerup", lepas);
+          p.el.addEventListener("pointercancel", lepas);
+          p.el.addEventListener("pointerenter", (e) => {
+            if (e.pointerType === "mouse" && !dipegang && p.y === LANTAI) {
+              p.vy = -340;
+              p.w = 2;
+              jalankan();
+            }
+          });
+          p.el.addEventListener("click", (e) => {
+            if (e.detail && geser >= 6) return;
+            tujuan = +p.el.dataset.j;
+            location.hash = "coba";
+          });
+        });
+        new ResizeObserver(() => {
+          if ($("meja1").clientWidth !== lebarMeja) tataMeja(false);
+        }).observe($("meja1"));
+
+        $("rakIsi").innerHTML = MENU.map((m, j) => {
+          const n = R.map((b) => b[j]).filter((x) => x !== null);
+          return `<div>${piring(j)}${m}<i></i><b>${rapi(n.reduce((a, x) => a + x, 0) / n.length, 1)}</b></div>`;
+        }).join("");
+
+        let tujuan = null,
+          animasi = 0,
+          kini = 0,
+          nanti = 0,
+          contoh = false,
+          dibuang = null,
+          lewat = new Set(),
+          u = MENU.map(() => null),
+          pilihOrang = 1,
+          tiga = [0, 1, 4],
+          langkahKe = 0,
+          main = null,
+          sajian = "";
+        const mat = (M, garis) =>
+          `<table class="mat">${M.map((b) => `<tr>${b.map((x, j) => `<td${j === garis ? ' class="b"' : ""}>${rapi(x)}</td>`).join("")}</tr>`).join("")}</table>`;
+        const kol = (v) => mat(v.map((x) => [x]));
+
+        // Lima jawaban. Urutannya menjadi nilai 1 sampai 5 di matriks.
+        const JAWAB = [
+          "Nggak suka",
+          "Kurang suka",
+          "Biasa aja",
+          "Suka",
+          "Suka banget",
+        ];
+        const kotak =
+          '<span class="kotak"><svg viewBox="0 0 38 36" aria-hidden="true"><path d="M6 20q5 4 8 11Q20 14 35 3"/></svg></span>';
+        $("jawab").innerHTML = JAWAB.map(
+          (x, k) =>
+            `<button id="j${k + 1}" data-n="${k + 1}">${kotak}${x}</button>`,
+        )
+          .reverse()
+          .join("");
+        $("belum").innerHTML = kotak + "Belum pernah coba";
+
+        const terjawab = (j) => u[j] !== null || lewat.has(j);
+        const berikutnya = () => {
+          // makanan berikutnya yang belum dijawab, atau -1 kalau habis
+          for (let k = 1; k <= MENU.length; k++) {
+            const j = (Math.max(0, kini) + k) % MENU.length;
+            if (!terjawab(j)) return j;
+          }
+          return -1;
+        };
+        function gambarTanya() {
+          const isi = u.filter((x) => x !== null).length,
+            habis = kini < 0;
+          $("soal").textContent = habis
+            ? isi < 2
+              ? "Belum cukup nih"
+              : "Sip, selesai!"
+            : `Kamu suka ${MENU[kini].toLowerCase()}?`;
+          $("petunjuk").textContent = habis
+            ? "Ini jawabanmu. Pencet kalau ada yang mau diganti."
+            : "Centang satu.";
+          $("besar").hidden = $("jawab").hidden = $("belum").hidden = habis;
+          $("rekap").hidden = !habis;
+          $("tanya").className = habis ? "habis" : "";
+          $("rekap").innerHTML = habis
+            ? MENU.map(
+                (m, j) =>
+                  `<button data-j="${j}">${m}<span class="isian">${u[j] === null ? "belum pernah" : JAWAB[u[j] - 1].toLowerCase()}</span></button>`,
+              ).join("")
+            : "";
+          $("selesai").hidden = !habis || isi < 2;
+          if (!habis && $("besar").dataset.j !== String(kini)) {
+            $("besar").innerHTML = piring(kini);
+            $("besar").dataset.j = kini;
+            $("besar").className = "";
+            void $("besar").offsetWidth;
+            $("besar").className = "masuk";
+          }
+          for (const b of $("jawab").children)
+            b.setAttribute("aria-pressed", !habis && u[kini] === +b.dataset.n);
+          $("belum").setAttribute("aria-pressed", !habis && lewat.has(kini));
+          $("info").textContent =
+            isi < 2
+              ? `Jawab ${2 - isi} makanan ${isi ? "lagi" : "yang pernah kamu coba"}, sarannya langsung muncul.`
+              : habis
+                ? sajian
+                  ? `Yang paling cocok buat kamu: ${MENU[+sajian.split(",")[0]].toLowerCase()}.`
+                  : ""
+                : "Sarannya udah muncul. Terus jawab biar makin pas.";
+          $("kosong").hidden = !isi && !lewat.size && !dibuang;
+          $("kosong").textContent = dibuang
+            ? "Balikin jawabanku"
+            : "Mulai lagi";
+          if (!$("pip").children.length)
+            $("pip").innerHTML = MENU.map(
+              (m, j) =>
+                `<button id="p${j}" data-j="${j}">${piring(j)}</button>`,
+            ).join("");
+          [...$("pip").children].forEach((b, j) => {
+            b.className = lewat.has(j)
+              ? "sudah lewat"
+              : terjawab(j)
+                ? "sudah"
+                : "";
+            j === kini
+              ? b.setAttribute("aria-current", "step")
+              : b.removeAttribute("aria-current");
+            b.setAttribute(
+              "aria-label",
+              `${MENU[j]}, ${u[j] !== null ? JAWAB[u[j] - 1].toLowerCase() : lewat.has(j) ? "belum pernah coba" : "belum dijawab"}`,
+            );
+          });
+        }
+        function keMakanan(j) {
+          clearTimeout(nanti);
+          nanti = 0;
+          kini = j;
+          gambarTanya();
+        }
+        function jawab(n) {
+          // n = null berarti belum pernah coba
+          if (kini < 0 || nanti) return;
+          dibuang = null;
+          u[kini] = n;
+          if (n === null) lewat.add(kini);
+          else lewat.delete(kini);
+          if (n !== null && tiga.length < 3 && !tiga.includes(kini))
+            tiga.push(kini);
+          gambar();
+          if (n !== null) {
+            $("besar").className = "";
+            void $("besar").offsetWidth;
+            $("besar").className = "kena";
+          }
+          nanti = setTimeout(() => {
+            keMakanan(berikutnya());
+            if (kini < 0)
+              ($("selesai").offsetWidth ? $("selesai") : $("kosong")).focus({
+                preventScroll: true,
+              });
+          }, 480);
+        }
+        // Halaman hitungan butuh angka. Selama kamu belum menjawab apa pun, dipakai nilai contoh.
+        function pakaiContoh(ya) {
+          if (ya && u.every((x) => x === null)) {
+            contoh = true;
+            u = [...CONTOH];
+            tiga = [0, 1, 4];
+          } else if (!ya && contoh) {
+            contoh = false;
+            u = MENU.map(() => null);
+            tiga = [];
+          }
+          for (const p of document.querySelectorAll(".sumber"))
+            p.innerHTML = contoh
+              ? 'Ini masih pakai nilai contoh. <a href="#coba">Isi nilaimu sendiri</a>, angkanya ikut berubah.'
+              : "Angka di halaman ini dihitung dari jawaban kamu di halaman Coba.";
+        }
+
+        function gambar() {
+          if (!contoh)
+            try {
+              localStorage.setItem("makan-apa", JSON.stringify(u));
+            } catch {}
+          const h = hitungSkor(u, R, 3),
+            isi = u.filter((x) => x !== null).length;
+          gambarTanya();
+          const saran = h.skor
+            .map((x, j) => ({ x, j }))
+            .filter((a) => u[a.j] === null && a.x !== null)
+            .sort((a, b) => b.x - a.x)
+            .slice(0, 3);
+
+          $("judul").textContent = saran.length
+            ? "Coba " + MENU[saran[0].j].toLowerCase() + "!"
+            : isi === MENU.length
+              ? "Semua udah kamu coba"
+              : "Saranmu muncul di sini";
+          const baru = saran.map((a) => a.j).join();
+          $("saran").className = saran.length ? "" : "pesan";
+          if (!saran.length)
+            $("saran").innerHTML = [3, 0, 5]
+              .map((j) => `<div class="saji">${piring(j)}${TUDUNG}</div>`)
+              .join("");
+          else if (baru !== sajian)
+            $("saran").innerHTML = saran
+              .map(
+                ({ j }, k) =>
+                  `<div class="saji">${piring(j)}${k ? "" : ASAP}${TUDUNG}</div>`,
+              )
+              .join("");
+          const ganti = baru !== sajian;
+          sajian = baru;
+          const baris = saran
+            .map(
+              ({ x, j }) =>
+                `<div>${MENU[j]}<i></i><span class="n">${rapi(x, 1)}</span></div>${x < 3 ? "<small>mungkin kurang cocok</small>" : ""}`,
+            )
+            .join("");
+          if (!saran.length)
+            $("label").innerHTML =
+              `<p class="tunggu">${isi === MENU.length ? "Nggak ada lagi yang bisa disarankan. Ganti jawaban jadi belum pernah coba kalau ada yang salah." : "Jawab minimal 2 makanan dulu"}</p>`;
+          else if (ganti)
+            $("label").innerHTML =
+              `<div class="nota"><p>Perkiraan nilai kamu, dari 5</p><section style="display:contents">${baris}</section></div>`;
+          else $("label").querySelector("section").innerHTML = baris;
+
+          tandai();
+          isiKalau(
+            $("mini"),
+            saran.length
+              ? `${piring(saran[0].j)}<span>Coba ${MENU[saran[0].j].toLowerCase()}</span><b>${rapi(saran[0].x, 1)}</b>`
+              : `<span style="padding-left:8px">${$("judul").textContent}</span>`,
+          );
+
+          const warna = (x, d) =>
+            x === null
+              ? ` class="k" style="--d:${d}"`
+              : ` style="--d:${d};background:${["", "#fffbe0", "#fff3ac", "#ffe974", "#ffde38", "#ffd400"][x]}"`;
+          $("tabelR").innerHTML =
+            `<tr><th class="name">Orang</th>${MENU.map((m, j) => `<th aria-label="${m}">${piring(j)}<span>${m}</span></th>`).join("")}</tr><tr class="aku"><th class="name">Kamu</th>${u.map((x, j) => `<td${warna(x, j)}>${rapi(x)}</td>`).join("")}</tr>` +
+            R.map(
+              (b, i) =>
+                `<tr class="${h.s[i] > 0 ? "pakai" : ""}"><th class="name">${ORANG[i]}</th>${b.map((x, j) => `<td${warna(x, j + i + 1)}>${rapi(x)}</td>`).join("")}</tr>`,
+            ).join("");
+
+          const urut = ORANG.map((_, i) => i).sort(
+            (a, b) => h.mirip[b] - h.mirip[a],
+          );
+          $("orang").innerHTML = urut
+            .map(
+              (i) =>
+                `<button class="orang ${h.s[i] > 0 ? "pakai" : ""}" id="o${i}" data-i="${i}" aria-pressed="${i === pilihOrang}"><span>${ORANG[i]}</span><b>${rapi(h.mirip[i])}</b></button>`,
+            )
+            .join("");
+          animasiSudut(h);
+          gambarRuang();
+          const v = R[pilihOrang],
+            { nilai, sama } = kemiripan(u, v);
+          const a = sama.map((j) => u[j]),
+            b = sama.map((j) => v[j]);
+          $("hitungMirip").innerHTML =
+            sama.length < 2
+              ? `<p>Kamu dan ${ORANG[pilihOrang]} baru punya ${sama.length} makanan yang sama-sama dinilai. Minimal 2, jadi dianggap 0.</p>`
+              : `<p><b>Kamu dan ${ORANG[pilihOrang]}</b>, dari ${sama.map((j) => MENU[j].toLowerCase()).join(", ")}</p><p>Dikali lalu dijumlah: ${a.map((x, k) => `${x}×${b[k]}`).join(" + ")} = <b>${dot(a, b)}</b></p><p>Panjang vektor kamu: √(${a.map((x) => x + "²").join(" + ")}) = <b>${rapi(panjang(a), 3)}</b></p><p>Panjang vektor ${ORANG[pilihOrang]}: √(${b.map((x) => x + "²").join(" + ")}) = <b>${rapi(panjang(b), 3)}</b></p><p class="big">${dot(a, b)} ÷ (${rapi(panjang(a), 3)} × ${rapi(panjang(b), 3)}) = ${rapi(nilai)}</p>`;
+
+          if (saran.length) {
+            const j = saran[0].j,
+              ik = h.s
+                .map((s, i) => ({ s, i }))
+                .filter((o) => o.s > 0 && R[o.i][j] !== null);
+            $("hitungSkor").innerHTML =
+              `<h3 style="margin-bottom:14px">${MENU[j]}</h3><div class="gabung">${ik.map((o) => `<div><b>${ORANG[o.i]}</b><span><i style="width:${R[o.i][j] * 20}%">nilai ${R[o.i][j]}</i></span><b>× ${rapi(o.s, 3)}</b></div>`).join("")}</div><p>Jumlah hasil kali: <b>${rapi(
+                ik.reduce((t, o) => t + o.s * R[o.i][j], 0),
+                3,
+              )}</b></p><p>Jumlah kemiripan: <b>${rapi(
+                ik.reduce((t, o) => t + o.s, 0),
+                3,
+              )}</b></p><p class="big">${rapi(
+                ik.reduce((t, o) => t + o.s * R[o.i][j], 0),
+                3,
+              )} ÷ ${rapi(
+                ik.reduce((t, o) => t + o.s, 0),
+                3,
+              )} = ${rapi(saran[0].x)}</p>`;
+          } else
+            $("hitungSkor").innerHTML =
+              "<p>Hitungannya muncul setelah ada saran di atas.</p>";
+          gambarSPL();
+        }
+
+        // Panah membuka dari 0 derajat ke sudut sebenarnya. k = 0 sampai 1.
+        function animasiSudut(h) {
+          cancelAnimationFrame(animasi);
+          if ($("cara").hidden || halus() === "auto") return gambarSudut(h, 1);
+          const awal = performance.now();
+          (function maju(kini) {
+            const t = Math.min(1, Math.max(0, kini - awal) / 1000);
+            gambarSudut(h, 1 - (1 - t) ** 3);
+            if (t < 1) animasi = requestAnimationFrame(maju);
+          })(awal);
+        }
+        function gambarSudut(h, k) {
+          // Panah pada sudut sebenarnya: sudut = arccos(kemiripan). Panah kamu mendatar.
+          const ujung = (deg, p) => [
+            40 + p * Math.cos((deg * Math.PI) / 180),
+            370 - p * Math.sin((deg * Math.PI) / 180),
+          ];
+          const panah = (deg, p, w, t) => {
+            const [x, y] = ujung(deg, p),
+              a = ujung(deg + 1.6, p - 16),
+              b = ujung(deg - 1.6, p - 16);
+            return `<path d="M40 370L${ujung(deg, p - 10)}" stroke="${w}" stroke-width="${t}"/><path d="M${x} ${y}L${a}L${b}z" fill="${w}"/>`;
+          };
+          const der = (i) =>
+              (k * Math.acos(Math.min(1, h.mirip[i])) * 180) / Math.PI,
+            dp = der(pilihOrang);
+          const kecil = innerWidth <= 700,
+            busur = ujung(dp, 150);
+          $("sudut").innerHTML =
+            [15, 30, 45, 60]
+              .map((d) => {
+                const [x, y] = ujung(d, 480);
+                return `<path d="M40 370L${x} ${y}" stroke="#15204d30" stroke-dasharray="4 7"/>`;
+              })
+              .join("") +
+            ORANG.map((_, i) => i)
+              .sort((a, b) => h.mirip[b] - h.mirip[a])
+              .filter((i) => h.mirip[i] > 0 && i !== pilihOrang)
+              .reverse()
+              .map(
+                (i) =>
+                  `<g data-i="${i}">${panah(der(i), 400, h.s[i] > 0 ? "#1746b0" : "#b9c3e2", 4)}</g>`,
+              )
+              .join("") +
+            (h.mirip[pilihOrang] > 0
+              ? `<path d="M40 370L190 370A150 150 0 0 0 ${busur}z" fill="#ffd40099"/>` +
+                panah(dp, 430, "#15204d", 6) +
+                (([x, y]) =>
+                  `<text x="${Math.min(x + 8, kecil ? 440 : 505)}" y="${Math.min(y - 8, kecil ? 326 : 340)}">${ORANG[pilihOrang]}, ${rapi(dp, 1)}°</text>`)(
+                  ujung(dp, 430),
+                )
+              : "") +
+            panah(0, 460, "#df2119", 8) +
+            `<text x="512" y="376">Kamu</text>`;
+        }
+
+        // Ruang selera 3D. Titik di layar = P · titik, dengan P matriks rotasi dari matriks.js.
+        let ruang = [0, 1, 4],
+          arah = { a: 0.42, b: -0.6 },
+          gerakRuang = 0;
+        const penghuni = () =>
+          ORANG.map((_, i) => i).filter((i) =>
+            ruang.every((j) => R[i][j] !== null),
+          );
+        const didalam = (v) => ruang.map((j) => v[j]);
+        function gambarRuang() {
+          const ada = MENU.map((_, j) => j).filter((j) => u[j] !== null);
+          ruang = ruang.filter((j) => u[j] !== null);
+          for (const j of ada)
+            if (ruang.length < 3 && !ruang.includes(j)) ruang.push(j);
+          $("chip3").innerHTML = ada
+            .map(
+              (j) =>
+                `<button id="r${j}" data-j="${j}" aria-pressed="${ruang.includes(j)}">${MENU[j]}</button>`,
+            )
+            .join("");
+          const cukup = ruang.length === 3;
+          $("panggung").style.visibility = $("arah").style.visibility = cukup
+            ? ""
+            : "hidden";
+          $("matP").hidden = !cukup;
+          if (!cukup) {
+            $("jarak3").textContent =
+              "Nilai minimal 3 makanan dulu di halaman Coba, baru ruangnya kebentuk.";
+            return;
+          }
+          isiKalau(
+            $("ujung3"),
+            ruang.map((j) => `<div class="ujung">${piring(j)}</div>`).join(""),
+          );
+          const p = penghuni().includes(pilihOrang) ? pilihOrang : null;
+          const mirip =
+            p === null ? null : kemiripan(didalam(u), didalam(R[p])).nilai;
+          $("jarak3").innerHTML =
+            p === null
+              ? `${ORANG[pilihOrang]} belum nilai ketiganya, jadi panahnya nggak ada di sini.`
+              : `<b>Kamu dan ${ORANG[p]}: sudut ${rapi((Math.acos(Math.min(1, mirip)) * 180) / Math.PI, 1)}°</b>, kemiripan ${rapi(mirip, 3)} di tiga makanan ini.`;
+          $("matP").innerHTML =
+            `<div class="scroll">P = <table class="mat">${[0, 1, 2].map(() => "<tr><td></td><td></td><td></td></tr>").join("")}</table></div><p id="contohP"></p><p>det(P) = <b id="detP"></b>, artinya ruangnya cuma diputar, nggak melar.</p>`;
+          lukisRuang();
+        }
+        function lukisRuang() {
+          if (ruang.length < 3) return;
+          const P = rotasi(arah.a, arah.b),
+            S = 54,
+            tengah = kaliVektor(P, [2.5, 2.5, 2.5]);
+          const layar = (v) => {
+            const [x, y, z] = kaliVektor(P, v);
+            return [320 + (x - tengah[0]) * S, 285 - (y - tengah[1]) * S, z];
+          };
+          const garis = (v, w, warna, tebal, lain = "") => {
+            const a = layar(v),
+              b = layar(w);
+            return `<path d="M${a[0].toFixed(1)} ${a[1].toFixed(1)}L${b[0].toFixed(1)} ${b[1].toFixed(1)}" stroke="${warna}" stroke-width="${tebal}" fill="none" ${lain}/>`;
+          };
+          let s = "";
+          for (let k = 0; k <= 5; k++)
+            s +=
+              garis(
+                [k, 0, 0],
+                [k, 0, 5],
+                "#15204d",
+                k % 5 ? 1 : 2,
+                'opacity=".4"',
+              ) +
+              garis(
+                [0, 0, k],
+                [5, 0, k],
+                "#15204d",
+                k % 5 ? 1 : 2,
+                'opacity=".4"',
+              );
+          for (const [v, w] of [
+            [
+              [5, 0, 0],
+              [5, 5, 0],
+            ],
+            [
+              [0, 0, 5],
+              [0, 5, 5],
+            ],
+            [
+              [5, 0, 5],
+              [5, 5, 5],
+            ],
+            [
+              [0, 5, 0],
+              [5, 5, 0],
+            ],
+            [
+              [0, 5, 0],
+              [0, 5, 5],
+            ],
+            [
+              [5, 5, 0],
+              [5, 5, 5],
+            ],
+            [
+              [0, 5, 5],
+              [5, 5, 5],
+            ],
+          ])
+            s += garis(v, w, "#15204d", 1.5, 'opacity=".25"');
+          const sumbu = [
+            [5.35, 0, 0],
+            [0, 5.35, 0],
+            [0, 0, 5.35],
+          ];
+          for (const v of sumbu) s += garis([0, 0, 0], v, "#15204d", 4);
+          const panah = (v, warna, tebal) => {
+            const [x0, y0] = layar([0, 0, 0]),
+              [x, y] = layar(v),
+              p = Math.hypot(x - x0, y - y0),
+              k = tebal * 2.1;
+            if (p < k * 2)
+              return `<circle cx="${x}" cy="${y}" r="${tebal * 1.4}" fill="${warna}"/>`;
+            const dx = (x - x0) / p,
+              dy = (y - y0) / p,
+              bx = x - dx * k * 1.7,
+              by = y - dy * k * 1.7;
+            return `<path d="M${x0} ${y0}L${bx} ${by}" stroke="${warna}" stroke-width="${tebal}" stroke-linecap="round"/><path d="M${x} ${y}L${bx - dy * k} ${by + dx * k}L${bx + dy * k} ${by - dx * k}z" fill="${warna}"/>`;
+          };
+          const aku = didalam(u),
+            isi = penghuni(),
+            pilih = isi.includes(pilihOrang) ? didalam(R[pilihOrang]) : null;
+          if (pilih) {
+            // bidang sudut antara dua panah
+            const a = aku.map((x) => x / panjang(aku)),
+              b = pilih.map((x) => x / panjang(pilih)),
+              o = layar([0, 0, 0]);
+            s += `<path d="M${o[0]} ${o[1]}${Array.from(
+              { length: 13 },
+              (_, k) => {
+                const v = a.map((x, n) => x * (12 - k) + b[n] * k),
+                  q = layar(v.map((x) => (x / panjang(v)) * 3.6));
+                return `L${q[0]} ${q[1]}`;
+              },
+            ).join("")}z" fill="#fff" stroke="#15204d" stroke-width="1.5"/>`;
+          }
+          const semua = isi
+            .filter((i) => i !== pilihOrang)
+            .map((i) => ({ i, v: didalam(R[i]), warna: "#1746b0", t: 5 }));
+          if (pilih)
+            semua.push({ i: pilihOrang, v: pilih, warna: "#15204d", t: 7 });
+          semua.push({ i: -1, v: aku, warna: "#df2119", t: 9 });
+          semua.sort((a, b) => layar(a.v)[2] - layar(b.v)[2]);
+          for (const o of semua)
+            s += `<g${o.i < 0 ? "" : ` data-i="${o.i}"`}>${o.i < 0 ? "" : garis([0, 0, 0], o.v, "#0000", 26, 'pointer-events="stroke"')}${panah(o.v, o.warna, o.t)}</g>`;
+          const nama = (v, teks, geser) => {
+            const [x, y] = layar(v),
+              o = layar([0, 0, 0]),
+              kiri = x < o[0];
+            return `<text x="${x + (kiri ? -14 : 14)}" y="${y + geser}" text-anchor="${kiri ? "end" : "start"}">${teks}</text>`;
+          };
+          if (pilih) {
+            const beda = layar(pilih)[1] - layar(aku)[1],
+              dekat = Math.abs(beda) < 30;
+            s +=
+              nama(
+                pilih,
+                ORANG[pilihOrang],
+                dekat ? (beda < 0 ? -12 : 28) : 5,
+              ) + nama(aku, "Kamu", dekat ? (beda < 0 ? 28 : -12) : 5);
+          } else s += nama(aku, "Kamu", 5);
+          $("kubus").innerHTML = s;
+          const L = $("panggung").clientWidth,
+            skala = L / 640;
+          [...$("ujung3").children].forEach((el, k) => {
+            const [x, y] = layar(sumbu[k].map((q) => q * 1.2)),
+              o = layar([0, 0, 0]),
+              d = el.offsetWidth / 2;
+            el.style.opacity = Math.min(
+              1,
+              Math.hypot(x - o[0], y - o[1]) / 110,
+            ); // sumbu yang menghadap kita dibuat pudar
+            el.style.transform = `translate(${x * skala - d}px,${y * skala - d}px)`;
+          });
+          [...$("matP").querySelectorAll("td")].forEach(
+            (el, k) => (el.textContent = rapi(P[Math.floor(k / 3)][k % 3])),
+          );
+          $("contohP").innerHTML =
+            `P · kamu (${aku.join("; ")}) = <b>(${kaliVektor(P, aku)
+              .map((x) => rapi(x, 1))
+              .join("; ")})</b>. Dua angka pertama jadi posisi di layar.`;
+          $("detP").textContent = rapi(determinan(P));
+        }
+        // Ruang berputar sekali waktu pertama terlihat, tanda bisa digeser.
+        let sudahPutar = false;
+        function mulaiPutar() {
+          if (sudahPutar || halus() === "auto") return;
+          new IntersectionObserver(
+            (isi, amati) => {
+              if (!isi.some((x) => x.isIntersecting)) return;
+              amati.disconnect();
+              if (sudahPutar) return;
+              sudahPutar = true;
+              arah = { a: 0.42, b: -2.4 };
+              putarKe(0.42, -0.6, 1500);
+            },
+            { threshold: 0.5 },
+          ).observe($("panggung"));
+        }
+        function putarKe(a, b, lama = 700) {
+          cancelAnimationFrame(gerakRuang);
+          if (halus() === "auto") {
+            arah = { a, b };
+            return lukisRuang();
+          }
+          const dari = { ...arah },
+            awal = performance.now();
+          // Lewat jalan terpendek, supaya tidak berputar berkali-kali.
+          const selisih = Math.atan2(
+            Math.sin(b - dari.b),
+            Math.cos(b - dari.b),
+          );
+          const maju = (kini) => {
+            const t = Math.min(1, Math.max(0, kini - awal) / lama),
+              k = 1 - (1 - t) ** 3;
+            arah = { a: dari.a + (a - dari.a) * k, b: dari.b + selisih * k };
+            lukisRuang();
+            if (t < 1) gerakRuang = requestAnimationFrame(maju);
+          };
+          gerakRuang = requestAnimationFrame(maju);
+        }
+        {
+          const miring = (a) => Math.max(-0.2, Math.min(1.5708, a));
+          let tarik = null;
+          $("panggung").addEventListener("pointerdown", (e) => {
+            if (e.button) return;
+            e.preventDefault(); // tanpa ini, bingkai fokus keyboard muncul saat digeser
+            cancelAnimationFrame(gerakRuang);
+            tarik = {
+              x: e.clientX,
+              y: e.clientY,
+              jauh: 0,
+              v: 0,
+              t: e.timeStamp,
+              i: e.target.closest("g[data-i]")?.dataset.i,
+            };
+            $("panggung").setPointerCapture(e.pointerId);
+          });
+          $("panggung").addEventListener("pointermove", (e) => {
+            if (!tarik) return;
+            const dx = e.clientX - tarik.x,
+              dy = e.clientY - tarik.y;
+            tarik.jauh += Math.hypot(dx, dy);
+            tarik.v = dx * 0.009;
+            tarik.x = e.clientX;
+            tarik.y = e.clientY;
+            tarik.t = e.timeStamp;
+            arah = { a: miring(arah.a + dy * 0.008), b: arah.b + dx * 0.009 };
+            lukisRuang();
+          });
+          $("panggung").addEventListener("pointerup", (e) => {
+            if (!tarik) return;
+            const { jauh, i, t } = tarik;
+            let v = tarik.v;
+            tarik = null;
+            if (jauh < 6) {
+              if (i !== undefined) {
+                pilihOrang = +i;
+                gambar();
+              }
+              return;
+            }
+            if (halus() === "auto" || e.timeStamp - t > 80) return;
+            const lanjut = () => {
+              v *= 0.94;
+              arah.b += v;
+              lukisRuang();
+              if (Math.abs(v) > 0.001)
+                gerakRuang = requestAnimationFrame(lanjut);
+            };
+            gerakRuang = requestAnimationFrame(lanjut);
+          });
+          $("panggung").addEventListener("pointercancel", () => {
+            tarik = null;
+          });
+          $("kubus").addEventListener("keydown", (e) => {
+            const d = {
+              ArrowLeft: [0, -0.15],
+              ArrowRight: [0, 0.15],
+              ArrowUp: [-0.12, 0],
+              ArrowDown: [0.12, 0],
+            }[e.key];
+            if (!d) return;
+            e.preventDefault();
+            cancelAnimationFrame(gerakRuang);
+            arah = { a: miring(arah.a + d[0]), b: arah.b + d[1] };
+            lukisRuang();
+          });
+          $("arah").addEventListener("click", (e) => {
+            const b = e.target.closest("button");
+            if (b) putarKe(+b.dataset.a, +b.dataset.b);
+          });
+          $("chip3").addEventListener("click", (e) => {
+            const b = e.target.closest("button");
+            if (!b) return;
+            const j = +b.dataset.j;
+            if (!ruang.includes(j)) ruang = [...ruang.slice(1), j];
+            gambarRuang();
+            $("r" + j).focus();
+          });
+          addEventListener("resize", () => {
+            if (!$("cara").hidden) lukisRuang();
+          });
+        }
+
+        function gambarSPL() {
+          clearInterval(main);
+          main = null;
+          const ada = MENU.map((_, j) => j).filter((j) => u[j] !== null);
+          tiga = tiga.filter((j) => u[j] !== null);
+          $("chip").innerHTML = ada
+            .map(
+              (j) =>
+                `<button id="k${j}" data-j="${j}" aria-pressed="${tiga.includes(j)}">${MENU[j]}</button>`,
+            )
+            .join("");
+          if (tiga.length < 3) {
+            $("spl").innerHTML =
+              `<p class="hitung">${ada.length < 3 ? "Nilai minimal 3 makanan dulu di atas." : `Pilih ${3 - tiga.length} makanan lagi.`}</p>`;
+            return;
+          }
+          const A = tiga.map((j) => KRITERIA[j]),
+            b = tiga.map((j) => u[j]),
+            det = determinan(A),
+            h = selesaikanSPL(A, b);
+          let akhir;
+          if (h.jenis === "tunggal") {
+            const besar = h.x.indexOf(Math.max(...h.x));
+            akhir = `<p class="big">Paling penting: ${NAMA_K[besar]}</p><p>${NAMA_K.map((n, i) => `${n} ${rapi(h.x[i])}`).join(", ")}</p><p>Cek: ${tiga.map((j, i) => `${MENU[j].toLowerCase()} jadi ${rapi(kaliVektor(A, h.x)[i])}`).join(", ")}, sama dengan nilai kamu.</p><p>Bobot minus artinya makin tinggi kriterianya, makin rendah nilaimu. Hasilnya cuma dari 3 makanan, jadi bisa berubah kalau pilihannya diganti.</p>`;
+          } else
+            akhir = `<p class="big">${h.jenis === "tidak ada" ? "Nggak ada jawabannya" : "Jawabannya tak hingga banyak"}</p><p>${h.jenis === "tidak ada" ? "Ada baris yang bilang 0 = angka lain, jadi persamaannya bertentangan." : "Ada baris yang jadi nol semua, jadi persamaannya kurang."}</p>`;
+          $("spl").innerHTML =
+            `<div class="scroll">A = ${mat(A)} &nbsp; nilai = ${kol(b)}</div><p><b>det(A) = ${rapi(det)}</b>. ${nol(det) ? "Karena 0, bobotnya nggak bisa ditentukan dengan satu jawaban." : "Karena bukan 0, bobotnya pasti ada dan cuma satu."}</p><div class="putar" id="putar"></div><div class="hitung">${akhir}</div>`;
+          langkahKe = 0;
+          const gambarLangkah = () => {
+            const l = h.langkah[langkahKe],
+              lama = h.langkah[langkahKe - 1],
+              n = h.langkah.length - 1;
+            const baris = l.M.map(
+              (b, i) =>
+                `<tr class="${lama && b.some((x, j) => !nol(x - lama.M[i][j])) ? "ubah" : ""}">${b.map((x, j) => `<td${j === 3 ? ' class="b"' : ""}>${rapi(x)}</td>`).join("")}</tr>`,
+            ).join("");
+            $("putar").innerHTML =
+              `<p>OBE langkah ${langkahKe} dari ${n}: ${l.ket}</p><div class="scroll"><table class="mat">${baris}</table></div><div class="garis"><i style="width:${n ? (langkahKe / n) * 100 : 100}%"></i></div><div class="kendali"><button id="mundur"${langkahKe ? "" : " disabled"}>Sebelumnya</button><button id="putarOBE">${main ? "Berhenti" : "Putar"}</button><button id="maju"${langkahKe < n ? "" : " disabled"}>Berikutnya</button></div>`;
+          };
+          const berhenti = () => {
+            clearInterval(main);
+            main = null;
+          };
+          $("putar").onclick = (e) => {
+            const id = e.target.id,
+              n = h.langkah.length - 1;
+            if (id === "mundur") {
+              berhenti();
+              langkahKe--;
+            } else if (id === "maju") {
+              berhenti();
+              langkahKe++;
+            } else if (id === "putarOBE") {
+              if (main) berhenti();
+              else {
+                if (langkahKe === n) langkahKe = 0;
+                main = setInterval(() => {
+                  if (langkahKe < n) langkahKe++;
+                  if (langkahKe >= n) berhenti();
+                  gambarLangkah();
+                }, 1300);
+              }
+            } else return;
+            gambarLangkah();
+            const f = $(id);
+            (f.disabled ? $("putarOBE") : f).focus();
+          };
+          gambarLangkah();
+        }
+
+        // Bagian yang tidak bergantung pada nilai pengguna.
+        const S = R.map((a, i) =>
+          R.map((b, k) => (i === k ? 1 : kemiripan(a, b).nilai)),
+        );
+        const E = powerIteration(S),
+          Sv = kaliVektor(S, E.v),
+          wakil = E.v.indexOf(Math.max(...E.v));
+        $("lambda").textContent = `${ORANG[wakil]}, λ = ${rapi(E.lambda, 4)}`;
+        $("eigen").innerHTML =
+          `<tr><th>Orang</th><th>v</th><th>S · v</th><th>λ · v</th></tr>` +
+          ORANG.map(
+            (o, i) =>
+              `<tr><td>${i === wakil ? `<b>${o}</b>` : o}</td><td>${rapi(E.v[i], 4)}</td><td>${rapi(Sv[i], 4)}</td><td>${rapi(E.lambda * E.v[i], 4)}</td></tr>`,
+          ).join("");
+        const D = [R[1].slice(0, 3), R[7].slice(0, 3)];
+        $("dasar").innerHTML =
+          `<div class="scroll">A = ${mat(D)} &nbsp; Aᵀ = ${mat(transpose(D))}</div><div class="scroll">A + A = ${mat(tambah(D, D))} &nbsp; 2 · A = ${mat(kaliSkalar(2, D))}</div>`;
+
+        const kamu = [5, 4, 1, null],
+          andi = [5, 5, 1, 5],
+          citra = [1, 2, 5, 2];
+        const UJI = [
+          [
+            "Kemiripan, selera mirip",
+            rapi(kemiripan(kamu, andi).nilai, 4),
+            "0,9939",
+          ],
+          [
+            "Kemiripan, selera beda",
+            rapi(kemiripan(kamu, citra).nilai, 4),
+            "0,5071",
+          ],
+          [
+            "Hanya 1 menu yang sama",
+            rapi(kemiripan([5, null], [1, 3]).nilai),
+            "0",
+          ],
+          [
+            "Skor menu belum dicoba",
+            rapi(hitungSkor(kamu, [andi, citra], 3).skor[3]),
+            "3,99",
+          ],
+          [
+            "Determinan 3×3",
+            rapi(
+              determinan([
+                [1, 2, 3],
+                [0, 1, 4],
+                [5, 6, 0],
+              ]),
+            ),
+            "1",
+          ],
+          [
+            "Rotasi 90° pada (1; 0; 0)",
+            kaliVektor(rotasi(0, Math.PI / 2), [1, 0, 0])
+              .map((x) => rapi(x))
+              .join("; "),
+            "0; 0; −1",
+          ],
+          ["Determinan rotasi", rapi(determinan(rotasi(0.7, -1.1))), "1"],
+          [
+            "Baris kembar, det = 0",
+            rapi(
+              determinan([
+                [4, 4, 3],
+                [4, 4, 3],
+                [3, 1, 2],
+              ]),
+            ),
+            "0",
+          ],
+          [
+            "SPL satu jawaban",
+            selesaikanSPL(
+              [
+                [2, 1],
+                [1, 3],
+              ],
+              [5, 10],
+            )
+              .x.map((x) => rapi(x))
+              .join(" dan "),
+            "1 dan 3",
+          ],
+          [
+            "SPL tak hingga",
+            selesaikanSPL(
+              [
+                [1, 2],
+                [2, 4],
+              ],
+              [3, 6],
+            ).jenis,
+            "tak hingga",
+          ],
+          [
+            "SPL tanpa jawaban",
+            selesaikanSPL(
+              [
+                [1, 2],
+                [2, 4],
+              ],
+              [3, 7],
+            ).jenis,
+            "tidak ada",
+          ],
+          [
+            "Eigen terbesar",
+            rapi(
+              powerIteration([
+                [2, 1],
+                [1, 2],
+              ]).lambda,
+            ),
+            "3",
+          ],
+        ];
+        $("uji").innerHTML =
+          "<tr><th>Kasus</th><th>Program</th><th>Acuan</th><th>Hasil</th></tr>" +
+          UJI.map(
+            ([n, p, a]) =>
+              `<tr><td>${n}</td><td>${p}</td><td>${a}</td><td><b>${p === a ? "Cocok" : "Beda"}</b></td></tr>`,
+          ).join("");
+
+        $("jawab").addEventListener("click", (e) => {
+          const b = e.target.closest("button");
+          if (b) jawab(+b.dataset.n);
+        });
+        $("rekap").addEventListener("click", (e) => {
+          const b = e.target.closest("button");
+          if (b) {
+            keMakanan(+b.dataset.j);
+            $("j3").focus({ preventScroll: true });
+          }
+        });
+        $("belum").addEventListener("click", () => jawab(null));
+        $("selesai").addEventListener("click", () =>
+          $("warung").scrollIntoView({ behavior: halus() }),
+        );
+        function halus() {
+          return matchMedia("(prefers-reduced-motion:reduce)").matches
+            ? "auto"
+            : "smooth";
+        }
+
+        $("pip").addEventListener("click", (e) => {
+          const b = e.target.closest("button");
+          if (b) {
+            keMakanan(+b.dataset.j);
+            $("p" + kini).focus();
+          }
+        });
+        $("mini").addEventListener("click", () =>
+          $("warung").scrollIntoView({ behavior: halus() }),
+        );
+        // Halaman: hanya bagian yang namanya ada di alamat (#coba, #cara, ...) yang tampil.
+        const HALAMAN = [...document.querySelectorAll("main>[data-hal]")];
+        function buka() {
+          const nama = HALAMAN.some((h) => h.id === location.hash.slice(1))
+            ? location.hash.slice(1)
+            : "beranda";
+          for (const h of HALAMAN) h.hidden = h.id !== nama;
+          for (const a of document.querySelectorAll("header nav a"))
+            a.hash === "#" + nama
+              ? a.setAttribute("aria-current", "page")
+              : a.removeAttribute("aria-current");
+          tutupMenu();
+          scrollTo(0, 0);
+          if (nama === "beranda") tataMeja(halus() === "smooth");
+          pakaiContoh(nama === "cara" || nama === "materi");
+          if (nama === "materi") gambar();
+          if (nama === "coba") {
+            keMakanan(terjawab(0) ? berikutnya() : 0);
+            gambar();
+            if (tujuan !== null) {
+              const j = tujuan;
+              tujuan = null;
+              keMakanan(j);
+              $("j3").focus({ preventScroll: true });
+            }
+          }
+          if (nama === "cara") {
+            $("tabelR").classList.add("baru");
+            gambar();
+            setTimeout(() => $("tabelR").classList.remove("baru"), 1200);
+            arah = { a: 0.42, b: -0.6 };
+            lukisRuang();
+            mulaiPutar();
+          }
+          tandai();
+        }
+        const tutupMenu = () => {
+          $("nav").classList.remove("buka");
+          $("garis3").setAttribute("aria-expanded", "false");
+        };
+        $("garis3").addEventListener("click", () =>
+          $("garis3").setAttribute(
+            "aria-expanded",
+            $("nav").classList.toggle("buka"),
+          ),
+        );
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") tutupMenu();
+        });
+        addEventListener("hashchange", () =>
+          document.startViewTransition && halus() === "smooth"
+            ? document.startViewTransition(buka).ready.catch(() => {})
+            : buka(),
+        );
+        const tandai = () => {
+          const k = $("warung").getBoundingClientRect();
+          $("mini").hidden =
+            $("coba").hidden || !sajian || k.top < innerHeight - 200;
+        };
+        addEventListener("scroll", tandai, { passive: true });
+        $("orang").addEventListener("click", (e) => {
+          const b = e.target.closest("button");
+          if (!b) return;
+          pilihOrang = +b.dataset.i;
+          gambar();
+          $("o" + pilihOrang).focus();
+        });
+        $("sudut").addEventListener("click", (e) => {
+          const o = e.target.closest("g[data-i]");
+          if (!o) return;
+          pilihOrang = +o.dataset.i;
+          gambar();
+        });
+        $("chip").addEventListener("click", (e) => {
+          const b = e.target.closest("button");
+          if (!b) return;
+          const j = +b.dataset.j;
+          tiga = tiga.includes(j)
+            ? tiga.filter((x) => x !== j)
+            : [...tiga, j].slice(-3);
+          gambarSPL();
+          $("k" + j).focus();
+        });
+        $("kosong").addEventListener("click", () => {
+          const nota = $("nota");
+          if (nota.className === "sobek") return;
+          if (dibuang) {
+            // jawaban lama dikembalikan
+            u = dibuang.u;
+            lewat = dibuang.lewat;
+            tiga = dibuang.tiga;
+            dibuang = null;
+            keMakanan(berikutnya());
+            gambar();
+            scrollTo({ top: 0, behavior: halus() });
+            return;
+          }
+          clearTimeout(nanti);
+          nanti = 0;
+          nota.className = "sobek";
+          setTimeout(
+            () => {
+              dibuang = { u, lewat, tiga };
+              u = MENU.map(() => null);
+              lewat = new Set();
+              tiga = [];
+              nota.className = "baru";
+              keMakanan(0);
+              gambar();
+              scrollTo({ top: 0, behavior: halus() });
+            },
+            halus() === "auto" ? 0 : 380,
+          );
+        });
+
+        function mulai(d) {
+          let simpan = d?.u;
+          if (!simpan)
+            try {
+              simpan = JSON.parse(localStorage.getItem("makan-apa"));
+            } catch {}
+          if (
+            Array.isArray(simpan) &&
+            simpan.length === MENU.length &&
+            String(simpan) !== String(CONTOH) &&
+            simpan.every((x) => x === null || [1, 2, 3, 4, 5].includes(x))
+          ) {
+            u = simpan;
+            tiga = MENU.map((_, j) => j)
+              .filter((j) => u[j] !== null)
+              .slice(0, 3);
+          }
+          gambar();
+          buka();
+        }
+        const hot = window.claude?.hot;
+        hot?.snapshot?.(() => ({ u: contoh ? null : u }));
+        hot?.ready ? hot.ready(mulai) : mulai(hot?.data);
+      }
+    </script>
+  </body>
+</html>
